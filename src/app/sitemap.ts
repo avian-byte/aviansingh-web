@@ -3,7 +3,7 @@ import { getEssays, getPlaybooks, getTagHubs } from '@/lib/content';
 import { PILLARS } from '@/lib/pillars';
 import { SITE } from '@/lib/site';
 
-const STATIC = ['/', '/start-here', '/about', '/track-record', '/writing', '/playbooks', '/newsletter', '/media', '/speaking', '/coaching', '/work-with-avian', '/contact', '/now', '/privacy', '/terms', '/accessibility'];
+const STATIC = ['/', '/start-here', '/about', '/track-record', '/writing', '/playbooks', '/newsletter', '/media', '/speaking', '/coaching', '/life', '/work-with-avian', '/contact', '/now', '/privacy', '/terms', '/accessibility'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const u = (p: string) => `${SITE.url}${p === '/' ? '' : p}`;

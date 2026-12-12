@@ -24,7 +24,8 @@ const ph = text.match(/\[(?:\p{Lu}\p{Ll}+|\p{Lu}(?=[\s\]])|TBD|TBC|TK|XX+)[^\]\n
 if (ph) errors.push(`placeholder text: ${ph[0]}`);
 if (/Managing Partner/i.test(text)) errors.push('title must be "Founder & CEO", never "Managing Partner"');
 if (/F45|Project Studio|elevator|escalator/i.test(text)) errors.push('guardrail: live mandate or employer industry mentioned');
-if (/Tricity/.test(text) && !text.includes('brokerage services provided by Billion Realty Inc., Brokerage')) errors.push('Tricity credential without its footnote');
+if (/HUCON|Billion|Tricity|Plaza REIT|Crosslinx|Eglinton|Ashbridges|CBRE|Brookfield/.test(text)) errors.push('names a former employer, client, project or counterparty (describe it generically)');
+if (/CA\$40/.test(text) && !/strategic advisor/.test(text)) errors.push('the CA$40M acquisition must say it was closed as strategic advisor');
 if (errors.length) { console.error(`Not added:\n  ${errors.join('\n  ')}`); process.exit(1); }
 all.push({ perspective: true, featured: false, sources: [], published: true, ...essay });
 all.sort((a, b) => b.date.localeCompare(a.date));

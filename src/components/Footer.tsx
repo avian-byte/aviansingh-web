@@ -46,6 +46,7 @@ export function Footer() {
               <li><Link href="/track-record">Track record</Link></li>
               <li><Link href="/now">Now</Link></li>
               <li><Link href="/media">Media</Link></li>
+              <li><Link href="/life">Life</Link></li>
               <li><a href={SITE.linkedin} rel="me noopener">LinkedIn</a></li>
             </ul>
           </div>

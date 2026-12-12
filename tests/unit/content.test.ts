@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { getEssays, getPlaybooks, getProof, getMedia, getTagHubs, guardPlaceholders, relatedEssays } from '@/lib/content';
 import { PILLARS } from '@/lib/pillars';
-import { PROOF, TRICITY_FOOTNOTE, CAREER } from '@/lib/proof';
+import { PROOF, CREDENTIAL_NOTE, CAREER, ADVISORY } from '@/lib/proof';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { EUSEBIO, FLAGS, HOT_FOOT, FIELD_PHOTO, showEusebio, showHotFoot } from '@/lib/flags';
+import { READING } from '@/lib/life';
+import { SITE } from '@/lib/site';
+import { TOPICS } from '@/lib/bios';
 import { BIOS } from '@/lib/bios';
 import essaysJson from '@content/essays.json';
 import playbooksJson from '@content/playbooks.json';
@@ -67,17 +73,38 @@ describe('guardrails (brief, 2026-12-12)', () => {
     expect(career[0]).toMatchObject({ role: 'Manager, National & Key Accounts', points: [] });
     for (const b of [BIOS.medium, ...BIOS.long]) for (const m of b.matchAll(/[^.]*Schindler[^.]*/g)) expect(m[0]).toMatch(/Manager, National & Key Accounts/);
   });
-  it('every Tricity mention as a credential carries the footnote', () => {
-    for (const e of getEssays()) {
-      const s = JSON.stringify(e);
-      if (/Tricity/.test(s)) expect(s).toContain(TRICITY_FOOTNOTE.slice(0, 60));
+  it('never names former employers, clients, projects or counterparties (Avian, 2026-12-12)', () => {
+    const everything = text + JSON.stringify([TOPICS, SITE.description, ADVISORY]);
+    expect(everything).not.toMatch(/HUCON|Billion|Tricity|Plaza REIT|Crosslinx|Eglinton|Ashbridges|\bGraham\b|CBRE|Brookfield/);
+  });
+  it('the CA$40M acquisition always carries its capacity note and is never a Westridge credential', () => {
+    for (const x of [...getEssays(), ...getPlaybooks()]) {
+      const s = JSON.stringify(x);
+      if (/CA\$40/.test(s)) expect(s).toMatch(/strategic advisor/);
     }
-    for (const p of getPlaybooks()) {
-      const s = JSON.stringify(p);
-      if (/Tricity/.test(s)) expect(s).toContain(TRICITY_FOOTNOTE.slice(0, 60));
-    }
-    expect(BIOS.long.join(' ')).toContain(TRICITY_FOOTNOTE);
-    expect(PROOF.find((p) => p.id === 'tricity')).toMatchObject({ footnote: TRICITY_FOOTNOTE });
+    expect(BIOS.long.join(' ')).toContain(CREDENTIAL_NOTE);
+    expect(CREDENTIAL_NOTE).toContain('not a Westridge transaction');
+    expect(PROOF.find((p) => p.id === 'acquisition')).toMatchObject({ footnote: CREDENTIAL_NOTE });
+  });
+  it('states the new advisory facts exactly and claims no deal count, dollar total or client', () => {
+    expect(ADVISORY.consulting).toBe('Consulted on 100+ businesses across industries on growth and strategy.');
+    expect(ADVISORY.transactions).toMatch(/capital placement \(acquisitions\) and dispositions/);
+    for (const b of [BIOS.oneLine, BIOS.short, BIOS.medium, ...BIOS.long]) expect(b).not.toMatch(/\d+\s+(transactions|deals)\b/i);
+    for (const b of [BIOS.oneLine, BIOS.short, BIOS.medium, BIOS.long.join(' ')]) expect(b).toMatch(/100\+|more than 100/);
+  });
+  it('publication flags: on only with what they need; pending files never in public/', () => {
+    const pub = (src: string) => existsSync(path.join(process.cwd(), 'public', src));
+    expect(showHotFoot()).toBe(FLAGS.ventureHotFoot && HOT_FOOT.role.length > 0);
+    if (FLAGS.ventureHotFoot) expect(pub(HOT_FOOT.photo.src)).toBe(true);
+    else expect(pub(HOT_FOOT.photo.src)).toBe(false);
+    if (FLAGS.coachingFieldPhoto) expect(pub(FIELD_PHOTO.src)).toBe(true);
+    else expect(pub(FIELD_PHOTO.src)).toBe(false);
+    if (FLAGS.pressEusebio) expect(showEusebio()).toBe(true);
+    expect(EUSEBIO.title).toBe('Pictured with Eusébio in Toronto, 2010 (Yahoo Sports)');
+    if (FLAGS.coachingVideo) for (const f of ['alpha-training-garage.mp4', 'alpha-training-garage-poster.jpg']) expect(pub(`video/${f}`)).toBe(true);
+  });
+  it('the reading list holds only titles Avian supplied (empty until then)', () => {
+    for (const b of READING) expect(b.why.length).toBeGreaterThan(0);
   });
   it('uses the verified role titles', () => {
     expect(text).toContain('Founder & CEO');

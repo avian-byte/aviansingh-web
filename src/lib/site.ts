@@ -11,7 +11,7 @@ export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || CANONICAL_URL).replace(/\/$/, ''),
   promise: 'Build the team. Close the deal. Show the work.',
   description:
-    'Avian Singh is a Toronto dealmaker and operator, Founder & CEO of Westridge Holdings. Free essays and playbooks on closing deals, building sales teams and high performance, and The Close, his newsletter.',
+    'Avian Singh is a Toronto dealmaker and operator, Founder & CEO of Westridge Holdings, who has consulted on 100+ businesses on growth and strategy. Free essays and playbooks on closing deals, building sales teams and high performance, and The Close, his newsletter.',
   /** CASL sender: the individual who sends The Close. */
   legalName: 'Avian Singh',
   /**
@@ -73,19 +73,33 @@ export const postalAddress = (a: AddressFields = SITE) => addressLines(a).join('
 export const nav = [
   { href: '/writing', label: 'Writing' },
   { href: '/playbooks', label: 'Playbooks' },
-  { href: '/media', label: 'Media' },
   { href: '/speaking', label: 'Speaking' },
   { href: '/coaching', label: 'Coaching' },
+  { href: '/life', label: 'Life' },
   { href: '/about', label: 'About' },
 ] as const;
 
-/** Portraits (960 × 1200, 4:5). Colour is the face-forward hero; black and white for editorial use. */
+/**
+ * Portraits supplied by Avian (2026-12-12). next/image serves AVIF/WebP from these JPEG masters at the rendered size.
+ * - hero: office portrait (navy suit, burgundy tie), 4:5. Home, Speaking, Start here, OG images, one-sheet, JSON-LD.
+ * - studio: studio headshot (grey backdrop, open white shirt), landscape. About and the press kit.
+ * - colour / bw: 4:5 crops of the studio headshot, kept for avatars and the headshot downloads.
+ * - office: the full-length office portrait (2:3) for press downloads.
+ */
 export const PORTRAIT = {
-  colour: { src: '/people/avian-singh-colour.webp', jpg: '/people/avian-singh-colour.jpg' },
-  bw: { src: '/people/avian-singh-bw.webp', jpg: '/people/avian-singh-bw.jpg' },
-  width: 960,
-  height: 1200,
-  alt: 'Avian Singh, in a navy suit and white open-collar shirt, looking at the camera',
+  hero: { src: '/people/avian-singh-hero.jpg', jpg: '/people/avian-singh-hero.jpg', width: 832, height: 1040, alt: 'Avian Singh in a navy suit, white shirt and burgundy tie, in an office' },
+  studio: { src: '/people/avian-singh-studio.jpg', jpg: '/people/avian-singh-studio.jpg', width: 1248, height: 832, alt: 'Avian Singh in a navy suit and open-collar white shirt against a grey studio backdrop' },
+  colour: { src: '/people/avian-singh-colour.webp', jpg: '/people/avian-singh-colour.jpg', width: 960, height: 1200, alt: 'Avian Singh, in a navy suit and white open-collar shirt, looking at the camera' },
+  bw: { src: '/people/avian-singh-bw.webp', jpg: '/people/avian-singh-bw.jpg', width: 960, height: 1200, alt: 'Avian Singh, in black and white, in a suit and open-collar shirt' },
+  office: { src: '/people/avian-singh-office.jpg', jpg: '/people/avian-singh-office.jpg', width: 832, height: 1248, alt: 'Avian Singh in a navy suit and burgundy tie, in an office' },
+} as const;
+export type PortraitKind = keyof typeof PORTRAIT;
+
+/** Lifestyle photos (supplied by Avian). The family photo is used once, on About, at his direction (COMPLIANCE P-22). */
+export const PHOTOS = {
+  worldCupStands: { src: '/photos/world-cup-houston-stands.jpg', width: 840, height: 1120, alt: 'Avian Singh in sunglasses and a red football shirt, looking out over the stands inside the stadium', caption: 'At the 2026 FIFA World Cup in Houston' },
+  worldCupBowl: { src: '/photos/world-cup-houston-bowl.jpg', width: 960, height: 1200, alt: 'Avian Singh, seen from behind, walking down to his seat with the stadium bowl and roof ahead', caption: 'At the 2026 FIFA World Cup in Houston' },
+  family: { src: '/photos/family-first.jpg', width: 640, height: 800, alt: 'Avian Singh smiling with his wife and their young daughter', caption: 'Family first.' },
 } as const;
 
 /** Verified role lines (brief, 2026-12-12). Use these strings; do not paraphrase titles. */

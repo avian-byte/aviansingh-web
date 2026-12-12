@@ -11,7 +11,10 @@ Updated 2026-12-12. `[x]` done, `[ ]` open (blocker named).
 - [x] Wordmark, A/S monogram, lockups (outlined SVG), favicon, apple icon
 - [x] Palette and type with contrast rules; tokens.json; brand guide with photography direction
 - [x] LinkedIn banner 1584×396, OG template, quote card, carousel cover and slide, story, YouTube thumbnail, podcast cover
-- [ ] Additional photography. **Blocker:** Avian to supply (brief in docs/BRAND.md)
+- [x] Photography supplied 2026-12-12: office portrait (hero, OG, one-sheet), studio headshot, World Cup (Life), family (About only), coaching clip
+- [x] v2 identity "Noir & Brass" (black, ivory, brass; Source Serif display + tracked Archivo), banner, OG and social templates regenerated (docs/BRAND.md)
+- [ ] Wide 16:9 hero, working, stage and training shots. **Blocker:** Avian
+- [ ] Hot Foot Coffee venture (role), coaching field photo (parents' consent), Eusébio moment (URL, which player), coaching clip consent. **Blocker:** Avian (COMPLIANCE P-18 to P-21; switches in src/lib/flags.ts)
 
 ## Phase 3: Website
 - [x] All pages in the brief plus Start here, Track record, Topics hubs (5 pillars + 13 tag hubs), Playbooks, Media hub, Work with Avian router
@@ -25,6 +28,8 @@ Updated 2026-12-12. `[x]` done, `[ ]` open (blocker named).
 ## Phase 4: Content
 - [x] 15 essays across Deals, Systems, Performance, Life; each with a framework card and image
 - [x] 4 playbooks (lead magnets) with PDFs; speaker one-sheet PDF; bio kits (one-line, short, medium, long)
+- [x] Advisory facts integrated (100+ businesses on growth and strategy; capital placement and dispositions); former employers and clients described, not named (Avian, 2026-12-12)
+- [x] Life page: high performance, principles, reading (empty until Avian supplies titles), lifestyle photography
 - [x] Story prompts for Avian (docs/STORY_PROMPTS.md)
 - [ ] Media items, talks, press, testimonials. **Blocker:** real-world inputs from Avian
 

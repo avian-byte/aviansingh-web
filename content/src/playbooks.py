@@ -1,7 +1,7 @@
 # Playbooks: one lead magnet per pillar. Frameworks and verified facts only; anything needing Avian's personal stories
 # is listed as a prompt in docs/STORY_PROMPTS.md instead of being written here.
 U = '2026-12-12'
-TRICITY_FN = 'Advised by Avian Singh as strategic advisor to Billion Group; brokerage services provided by Billion Realty Inc., Brokerage.'
+TRICITY_FN = 'Closed by Avian Singh as strategic advisor to a real estate and investment group, before he founded Westridge; not a Westridge transaction.'
 W = 'https://westridge-web.vercel.app'
 UTM = '?utm_source=aviansingh.com&utm_medium=referral&utm_campaign=playbook-exit'
 
@@ -12,12 +12,12 @@ PLAYBOOKS = [
  'subtitle': 'The first ten seats, in order: scorecards, interview questions and a first-90-days plan.',
  'pillar': 'systems',
  'audience': 'Founders, operators and new sales leaders building a commercial team where there is none.',
- 'promise': 'A step-by-step system for the first ten sales hires, from the person who built a 13-person team at HUCON and a commercial function from zero to 10+ at Billion Group.',
+ 'promise': 'A step-by-step system for the first ten sales hires, from the person who built a 13-person sales team and a commercial function from zero to 10+.',
  'inside': ['The seat order, and why it beats hiring a manager first', 'A one-page scorecard for each of the first five seats', 'Twelve interview questions that test for evidence, not charm', 'The three meetings that run a sales team', 'A first-90-days plan for a new team'],
  'updated': U,
  'sections': [
   {'heading': 'Why sequence beats talent', 'body': [
-   {'type': 'p', 'text': 'I have built a commercial team from nothing twice: a 13-person sales team at HUCON, through its North American market entry, and a commercial function from zero to more than ten people as strategic advisor to Billion Group. The lesson both times: the order in which you fill seats decides whether good people succeed.'},
+   {'type': 'p', 'text': 'I have built a commercial team from nothing twice: a 13-person sales team through an infrastructure company\'s North American market entry, and a commercial function from zero to more than ten people as strategic advisor to a $1B+ real estate and investment group. The lesson both times: the order in which you fill seats decides whether good people succeed.'},
    {'type': 'p', 'text': 'A brilliant prospector with nobody to convert their leads fails. A sales manager with nobody to manage writes slides. A team that copies one person\'s untested style scales a guess. Sequence prevents all three.'},
    {'type': 'rule', 'text': 'Hire for the bottleneck you have, not the org chart you want.'}
   ]},
@@ -99,7 +99,7 @@ PLAYBOOKS = [
  'disclaimer': 'General information and Avian Singh\'s perspective, not legal, tax, investment or transaction advice. For a specific transaction, take advice from qualified professionals.',
  'sections': [
   {'heading': 'Where this comes from', 'body': [
-   {'type': 'p', 'text': 'I have led sales across more than $3 billion in volume at HUCON on Toronto transit and infrastructure projects, built a $1.2 billion pipeline as strategic advisor to Billion Group, worked alongside firms including CBRE, Brookfield and Plaza, and closed the CA$40 million Tricity Plaza acquisition with Plaza REIT.'},
+   {'type': 'p', 'text': 'I built a 13-person sales team that generated more than $3 billion in volume on major Toronto transit and infrastructure projects, built a $1.2 billion pipeline as strategic advisor to a $1B+ real estate and investment group, and closed a CA$40 million retail plaza acquisition with a public REIT.'},
    {'type': 'note', 'text': 'Credential footnote: ' + TRICITY_FN + ' No client or counterparty information appears in this playbook.'}
   ]},
   {'heading': '1. Qualify like the quarter depends on it', 'body': [

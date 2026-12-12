@@ -1,14 +1,15 @@
-/* Avian Singh design system. Values mirror src/styles/tokens.json (brand/tokens.json). */
+/* Avian Singh design system v2, "Noir & Brass". Values mirror src/styles/tokens.json (brand/tokens.json).
+   Token names are kept from v1 so components need no rename: --signal is now Brass, --ember is Bronze. */
 :root {
-  --ink: #121211;
-  --paper: #faf8f4;
-  --night: #0c0c0b;
-  --signal: #ff5a1f;
-  --ember: #b8360e;
-  --stone: #5f5b54;
-  --ash: #a8a399;
-  --line: #e6e1d8;
-  --chalk: #efece6;
+  --ink: #111110;
+  --paper: #f6f1e7;
+  --night: #0a0a0a;
+  --signal: #c9a35c;
+  --ember: #7a5a24;
+  --stone: #5a554c;
+  --ash: #aba597;
+  --line: #ded6c6;
+  --chalk: #ece5d6;
   --max: 1280px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --section: clamp(4rem, 9vw, 8rem);
@@ -100,7 +101,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* Header */
-.header { position: sticky; top: 0; z-index: 50; background: rgba(250, 248, 244, 0.96); border-bottom: 1px solid var(--line); }
+.header { position: sticky; top: 0; z-index: 50; background: rgba(246, 241, 231, 0.96); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
 .wordmark { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; font-weight: 900; font-size: 1.2rem; letter-spacing: -0.01em; white-space: nowrap; }
 .wordmark .mono { display: inline-grid; place-items: center; width: 34px; height: 34px; background: var(--ink); color: var(--paper); font-size: 0.8rem; letter-spacing: -0.02em; }
@@ -128,7 +129,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .portrait-cap { position: relative; z-index: 1; background: var(--ink); color: var(--paper); padding: 0.75rem 1rem; font-size: 0.85rem; font-weight: 600; display: flex; justify-content: space-between; gap: 1rem; }
 
 /* Proof bar */
-.proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); border-top: 2px solid var(--paper); }
+.proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); border-top: 1px solid var(--signal); }
 .proof > div { padding: 1.5rem 1.25rem 1.5rem 0; border-bottom: 1px solid #2a2a28; }
 .proof .num { color: var(--signal); }
 .proof p { margin-top: 0.5rem; color: var(--ash); font-size: 0.95rem; max-width: 30ch; }
@@ -280,3 +281,65 @@ table.data th { font-weight: 700; }
 .night .crumbs ol { color: var(--ash); }
 .night .crumbs li + li::before { color: var(--signal); }
 @media (max-width: 959px) { .portrait-frame::before { inset: 6% 0 -3% 10%; } }
+
+/* ---------- v2 identity: luxury-editorial type, restrained surfaces (docs/BRAND.md) ---------- */
+.hero-title, .h1, .h2, .footer-word, .num, .cover .t, .prose .rule-line { font-family: var(--font-serif), Georgia, serif; }
+.hero-title { font-weight: 600; text-transform: none; font-size: clamp(2.9rem, 7.2vw, 6.4rem); line-height: 0.96; letter-spacing: -0.03em; }
+.hero-title .hl, .h1 em, .h2 em { font-style: italic; font-weight: 400; }
+.h1 { font-weight: 600; letter-spacing: -0.025em; line-height: 1.02; }
+.h2 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.06; }
+.h3 { font-weight: 700; letter-spacing: -0.005em; }
+.num { font-weight: 600; letter-spacing: -0.02em; }
+.eyebrow, .card .meta, .list .tag, .timeline .when, .footer h2 { letter-spacing: 0.22em; font-weight: 600; }
+.wordmark { font-weight: 700; font-size: 1rem; letter-spacing: 0.24em; }
+.wordmark .mono { background: var(--night); }
+.btn { background: var(--ink); border-color: var(--ink); color: var(--paper); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.8125rem; font-weight: 700; border-width: 1px; }
+.btn:hover { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+.btn-ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.night .btn { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+.night .btn:hover { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.night .btn-ghost { background: transparent; border-color: var(--paper); color: var(--paper); }
+.night .btn-ghost:hover { background: var(--paper); color: var(--ink); }
+.signal .btn { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.menu-panel .btn { border-bottom: 1px solid var(--ink); }
+.card { border-width: 1px; }
+a.card:hover { transform: none; box-shadow: none; border-color: var(--signal); }
+.cover { border-bottom-width: 4px; }
+.cover .t { font-weight: 600; text-transform: none; letter-spacing: -0.02em; line-height: 1.02; }
+.cover .t em { font-style: italic; font-weight: 400; color: var(--signal); }
+.cover-wrap:hover .cover { box-shadow: none; transform: none; outline: 1px solid var(--signal); outline-offset: 6px; }
+.venture { border-top-width: 2px; }
+.portrait-frame::before { inset: 5% -4% -4% 8%; background: transparent; border: 1px solid var(--signal); }
+.footer-word { font-weight: 600; text-transform: none; letter-spacing: -0.035em; line-height: 0.9; }
+.footer-word span { font-style: italic; font-weight: 400; }
+.ticks li::before { width: 0.5rem; height: 1px; top: 0.8em; }
+.timeline { border-left-width: 1px; }
+.timeline li::before { left: -5px; width: 9px; height: 9px; transform: rotate(45deg); }
+.rule-top { border-top-width: 1px; }
+.list { border-top-width: 1px; }
+.framework { border-top-width: 3px; }
+.prose blockquote { border-left-width: 2px; }
+
+/* Cinematic hero (Home): black, large portrait, brass hairlines. */
+.hero.night { padding-bottom: 0; }
+.hero.night .lead { color: var(--ash); }
+.hero.night .link { color: var(--signal); }
+.hero.night .small { color: var(--paper); }
+.hero.night .hero-badge img { border-color: var(--signal); }
+.hero-sub { font-size: 0.8125rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ash); font-weight: 600; }
+
+/* Photography */
+.photo { margin: 0; }
+.photo img { width: 100%; height: auto; }
+.photo figcaption { margin-top: 0.6rem; font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--stone); }
+.night .photo figcaption { color: var(--ash); }
+.photo-pair { display: grid; gap: clamp(1rem, 2vw, 1.5rem); grid-template-columns: 1fr 1fr; align-items: start; }
+.photo-pair > :last-child { margin-top: clamp(2rem, 6vw, 5rem); }
+.family { max-width: 260px; }
+.media-clip { position: relative; background: var(--night); }
+.media-clip video { width: 100%; height: auto; display: block; aspect-ratio: 848 / 480; background: var(--night); }
+.media-clip .clip-toggle { position: absolute; right: 0.75rem; top: 0.75rem; min-height: 44px; padding: 0.5rem 0.9rem; background: rgba(10,10,10,0.82); color: var(--paper); border: 1px solid var(--signal); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; }
+.statement { font-family: var(--font-serif), Georgia, serif; font-size: clamp(1.6rem, 3.4vw, 2.6rem); line-height: 1.18; letter-spacing: -0.015em; max-width: 30ch; }
+.statement em { font-style: italic; color: var(--ember); }
+.night .statement em { color: var(--signal); }

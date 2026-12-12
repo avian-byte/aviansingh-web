@@ -90,14 +90,14 @@ export function notificationEmail(lead: Lead): { subject: string; html: string; 
   ];
   const subject = `aviansingh.com lead: ${r?.intent ?? lead.kind} (${lead.name})`;
   const text = ['New lead from aviansingh.com.', '', ...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`), ...(lead.message ? ['', 'Message:', lead.message] : [])].join('\n');
-  const html = `<!DOCTYPE html><html lang="en"><body style="font-family:Arial,Helvetica,sans-serif;color:#121211;background:#FAF8F4;padding:24px">
-<p style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#B8360E;margin:0;font-weight:700">aviansingh.com</p>
+  const html = `<!DOCTYPE html><html lang="en"><body style="font-family:Arial,Helvetica,sans-serif;color:#111110;background:#F6F1E7;padding:24px">
+<p style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#7A5A24;margin:0;font-weight:700">aviansingh.com</p>
 <h1 style="font-size:22px;margin:8px 0 16px">New lead: ${esc(r?.intent ?? lead.kind)}</h1>
 <table cellpadding="6" cellspacing="0" style="border-collapse:collapse;font-size:14px">${rows
     .filter(([, v]) => v)
-    .map(([k, v]) => `<tr><th align="left" style="border-top:1px solid #E6E1D8;color:#5F5B54;font-weight:600">${esc(k)}</th><td style="border-top:1px solid #E6E1D8">${esc(v)}</td></tr>`)
+    .map(([k, v]) => `<tr><th align="left" style="border-top:1px solid #DED6C6;color:#5A554C;font-weight:600">${esc(k)}</th><td style="border-top:1px solid #DED6C6">${esc(v)}</td></tr>`)
     .join('')}</table>
-${lead.message ? `<p style="font-size:14px;white-space:pre-wrap;border-top:1px solid #E6E1D8;padding-top:12px">${esc(lead.message)}</p>` : ''}</body></html>`;
+${lead.message ? `<p style="font-size:14px;white-space:pre-wrap;border-top:1px solid #DED6C6;padding-top:12px">${esc(lead.message)}</p>` : ''}</body></html>`;
   return { subject, html, text };
 }
 

@@ -3,8 +3,9 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Essay, Playbook } from '@/lib/content';
 import { pillar } from '@/lib/pillars';
-import { PROOF, TRICITY_FOOTNOTE } from '@/lib/proof';
-import { PORTRAIT, WESTRIDGE, westridgeUrl } from '@/lib/site';
+import { PROOF, CREDENTIAL_NOTE } from '@/lib/proof';
+import { HOT_FOOT, showHotFoot } from '@/lib/flags';
+import { PORTRAIT, type PortraitKind, WESTRIDGE, westridgeUrl } from '@/lib/site';
 import { TrackedLink } from './TrackedLink';
 
 export const fmtDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -22,7 +23,7 @@ export function SectionHead({ eyebrow, title, intro, action }: { eyebrow?: strin
   );
 }
 
-/** The verified numbers. The Tricity figure carries its footnote marker and the footnote prints below. */
+/** The verified numbers. The CA$40M acquisition carries its footnote marker and the footnote prints below. */
 export function ProofBar({ showFootnote = true }: { showFootnote?: boolean }) {
   return (
     <div>
@@ -33,7 +34,7 @@ export function ProofBar({ showFootnote = true }: { showFootnote?: boolean }) {
               {p.value}
               {'footnote' in p ? (
                 <sup className="fnref">
-                  <a href="#fn-tricity" aria-label="Footnote 1">¹</a>
+                  <a href="#fn-acquisition" aria-label="Footnote 1">¹</a>
                 </sup>
               ) : null}
             </span>
@@ -42,37 +43,48 @@ export function ProofBar({ showFootnote = true }: { showFootnote?: boolean }) {
         ))}
       </div>
       {showFootnote ? (
-        <p className="fn" id="fn-tricity">
-          ¹ {TRICITY_FOOTNOTE}
+        <p className="fn" id="fn-acquisition">
+          ¹ {CREDENTIAL_NOTE}
         </p>
       ) : null}
     </div>
   );
 }
 
-export function Portrait({ priority = false, kind = 'colour', sizes = '(min-width: 960px) 40vw, 92vw', caption }: { priority?: boolean; kind?: 'colour' | 'bw'; sizes?: string; caption?: ReactNode }) {
+export function Portrait({ priority = false, kind = 'hero', sizes = '(min-width: 960px) 40vw, 92vw', caption }: { priority?: boolean; kind?: PortraitKind; sizes?: string; caption?: ReactNode }) {
   const p = PORTRAIT[kind];
   return (
     <figure className="portrait-frame" style={{ margin: 0 }}>
-      <Image src={p.src} alt={PORTRAIT.alt} width={PORTRAIT.width} height={PORTRAIT.height} priority={priority} fetchPriority={priority ? 'high' : undefined} sizes={sizes} quality={78} />
+      <Image src={p.src} alt={p.alt} width={p.width} height={p.height} priority={priority} fetchPriority={priority ? 'high' : undefined} sizes={sizes} quality={80} />
       {caption ? <figcaption className="portrait-cap">{caption}</figcaption> : null}
     </figure>
   );
 }
 
-export function Ventures() {
+/** A captioned photograph (lifestyle, venture). Captions are factual and short. */
+export function Photo({ src, width, height, alt, caption, sizes = '(min-width: 960px) 30vw, 46vw', className, priority = false }: { src: string; width: number; height: number; alt: string; caption?: string; sizes?: string; className?: string; priority?: boolean }) {
   return (
-    <div className="grid g3">
+    <figure className={`photo ${className ?? ''}`.trim()}>
+      <Image src={src} alt={alt} width={width} height={height} sizes={sizes} quality={78} priority={priority} fetchPriority={priority ? 'high' : undefined} />
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+export function Ventures() {
+  const hotFoot = showHotFoot();
+  return (
+    <div className={`grid ${hotFoot ? 'g4' : 'g3'}`}>
       <a className="card venture" href={westridgeUrl('', 'ventures')} data-testid="venture-westridge">
         <p className="meta">Deals & business</p>
         <h3 className="h3">Westridge Holdings</h3>
-        <p>The firm I founded. It advises owners, investors and enterprises on acquisitions, sales and real estate, and invests in real assets and private businesses.</p>
+        <p>The firm I founded. It advises owners, investors and enterprises on acquisitions, dispositions and commercial real estate, and invests in real assets and private businesses.</p>
         <span className="go arrow">Visit Westridge</span>
       </a>
       <Link className="card venture v-ink" href="/coaching">
         <p className="meta">High performance</p>
         <h3 className="h3">Alpha Training</h3>
-        <p>Soccer performance coaching since 2020: physical, technical and mental performance trained as one system. Grown entirely by referral.</p>
+        <p>My passion. Soccer performance coaching since 2020: physical, technical and mental performance trained as one system. Grown entirely by referral.</p>
         <span className="go arrow">Coaching enquiries</span>
       </Link>
       <Link className="card venture" href="/speaking">
@@ -81,6 +93,16 @@ export function Ventures() {
         <p>Building sales teams from zero, market entry, closing multi-party deals, and the standard behind high performance.</p>
         <span className="go arrow">Book Avian</span>
       </Link>
+      {/* Hidden until Avian confirms his role (src/lib/flags.ts, COMPLIANCE P-18). */}
+      {hotFoot ? (
+        <a className="card venture" href={HOT_FOOT.url} data-testid="venture-hot-foot">
+          <Image src={HOT_FOOT.photo.src} alt={HOT_FOOT.photo.alt} width={HOT_FOOT.photo.width} height={HOT_FOOT.photo.height} sizes="(min-width: 960px) 22vw, 92vw" quality={74} />
+          <p className="meta">Consumer · {HOT_FOOT.role}</p>
+          <h3 className="h3">{HOT_FOOT.name}</h3>
+          <p>{HOT_FOOT.text}</p>
+          <span className="go arrow">Visit {HOT_FOOT.name}</span>
+        </a>
+      ) : null}
     </div>
   );
 }

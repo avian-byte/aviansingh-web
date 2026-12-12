@@ -1,13 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { EssayList, Portrait, PlaybookCover, ProofBar, SectionHead, Ventures } from '@/components/blocks';
+import { EssayList, Photo, Portrait, PlaybookCover, ProofBar, SectionHead, Ventures } from '@/components/blocks';
 import { NewsletterForm } from '@/components/forms/NewsletterForm';
 import { TrackedLink } from '@/components/TrackedLink';
 import { essaysByPillar, getEssays, getPlaybooks } from '@/lib/content';
 import { PILLARS } from '@/lib/pillars';
 import { pageMeta } from '@/lib/seo';
 import { TestimonialBand } from '@/components/Testimonials';
-import { PORTRAIT, SITE } from '@/lib/site';
+import { PHOTOS, PORTRAIT, SITE } from '@/lib/site';
 
 export const metadata = pageMeta({ title: `Avian Singh: ${SITE.promise}`, description: SITE.description, path: '/' });
 
@@ -17,43 +17,44 @@ export default function Home() {
   const playbooks = getPlaybooks();
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero night" aria-labelledby="hero-title">
         <div className="wrap hero-grid">
           <div className="stack-lg" style={{ paddingBottom: 'clamp(2rem,5vw,4rem)' }}>
             <p className="hero-badge">
-              <Image src={PORTRAIT.colour.src} alt="" width={56} height={70} sizes="56px" />
+              <Image src={PORTRAIT.hero.src} alt="" width={56} height={70} sizes="56px" />
               <span className="eyebrow">Avian Singh · Toronto</span>
             </p>
             <h1 id="hero-title" className="hero-title">
               Build the team. Close the deal. <span className="hl">Show the work.</span>
             </h1>
+            <p className="hero-sub">Dealmaker · Operator · Founder &amp; CEO, Westridge Holdings</p>
             <p className="lead">
-              I&apos;m a dealmaker and operator. I&apos;ve led sales across $3B+ in transit and infrastructure, built a commercial team from zero, and I&apos;m building Westridge, the firm I founded, in public.
-              Everything I learn, I write down here. Free.
+              I&apos;ve consulted on 100+ businesses on growth and strategy. I advise on acquisitions and dispositions across businesses and commercial real estate. I built the 13-person team behind $3B+ in sales volume.
+              Everything I learn doing it, I write down here. Free.
             </p>
             <div style={{ maxWidth: 560 }}>
-              <p className="small" style={{ fontWeight: 800, marginBottom: '0.6rem' }}>
+              <p className="small" style={{ fontWeight: 700, marginBottom: '0.6rem' }}>
                 Get <Link href="/newsletter" className="link">The Close</Link>: one lesson from the work, every other Sunday.
               </p>
               <NewsletterForm id="hero" placement="home-hero" compact />
             </div>
             <div className="btn-row">
-              <TrackedLink href="/start-here" cta="start-here" placement="home-hero" className="btn btn-ghost">
-                New here? Start here
-              </TrackedLink>
               <TrackedLink href="/work-with-avian" cta="work-with" placement="home-hero" className="btn btn-ghost">
                 Work with Avian
               </TrackedLink>
+              <TrackedLink href="/start-here" cta="start-here" placement="home-hero" className="btn btn-ghost">
+                New here? Start here
+              </TrackedLink>
             </div>
           </div>
-          <Portrait priority caption={<><span>Avian Singh</span><span>Founder &amp; CEO, Westridge Holdings</span></>} />
+          <Portrait priority sizes="(min-width: 1280px) 500px, (min-width: 960px) 40vw, 92vw" caption={<><span>Avian Singh</span><span>Founder &amp; CEO, Westridge Holdings</span></>} />
         </div>
       </section>
 
       <section className="night section-tight" aria-labelledby="proof-title">
         <div className="wrap">
           <h2 id="proof-title" className="eyebrow" style={{ marginBottom: '1.5rem' }}>
-            The record, footnoted
+            The record, in numbers
           </h2>
           <ProofBar />
           <p style={{ marginTop: '1.5rem' }}>
@@ -70,14 +71,14 @@ export default function Home() {
         <div className="wrap split">
           <div className="stack">
             <p className="eyebrow">Why follow</p>
-            <h2 id="why-title" className="h2">Written from inside the work, not about it.</h2>
+            <h2 id="why-title" className="h2">Written from inside the work, <em>not about it.</em></h2>
           </div>
           <div className="grid g2">
             {[
-              ['Real numbers, footnoted', 'Every figure here is verified, and every borrowed credential says where the work was done.'],
-              ['An operator, not a commentator', 'I am building a firm in public while doing the job. You see the systems and the decisions as they happen.'],
+              ['Real numbers, no inflation', 'Every figure here is verified, and every credential says in what capacity the work was done. Nothing is rounded up.'],
+              ['A closer, not a commentator', '100+ businesses consulted on, deals on both sides of the table, and a firm I am building in public while doing the job.'],
               ['Systems you can use on Monday', 'Playbooks, frameworks and checklists. Motivation is cheap; methods are not.'],
-              ['High performance as a practice', 'A coach of athletes since 2020, applying the same standard to teams and to myself.'],
+              ['One standard, every part of life', 'Training, coaching athletes since 2020, family, reading. The same discipline that closes deals.'],
             ].map(([t, d]) => (
               <div key={t} className="stack rule-top" style={{ paddingTop: '1rem' }}>
                 <h3 className="h3">{t}</h3>
@@ -128,9 +129,23 @@ export default function Home() {
           <SectionHead
             eyebrow="The ventures"
             title={<span id="ventures-title">People come for the ideas. The ventures do the work.</span>}
-            intro="Westridge handles deals. Alpha Training handles coaching. Speaking and media I handle myself."
+            intro="Westridge handles deals. Alpha Training, my passion, handles coaching. Speaking and media I handle myself."
           />
           <Ventures />
+        </div>
+      </section>
+
+      <section className="section night" aria-labelledby="life-title">
+        <div className="wrap split">
+          <div className="stack-lg">
+            <p className="eyebrow">Life</p>
+            <h2 id="life-title" className="h2">The standard doesn&apos;t switch off <em>at six.</em></h2>
+            <p className="lead">Training, the game I have played and coached for years, the books that sharpen the work, and the family it is all for. Alpha Training is my passion.</p>
+            <p>
+              <Link href="/life" className="btn">Inside the life</Link>
+            </p>
+          </div>
+          <Photo {...PHOTOS.worldCupBowl} sizes="(min-width: 960px) 44vw, 92vw" />
         </div>
       </section>
 

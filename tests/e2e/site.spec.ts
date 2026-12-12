@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 const PAGES = [
   '/', '/start-here', '/about', '/track-record', '/writing', '/writing/pipeline-is-not-revenue', '/writing/the-minimum-effective-week', '/writing/every-party-has-to-say-yes',
-  '/playbooks', '/playbooks/building-a-sales-team-from-zero', '/playbooks/the-owners-exit-playbook', '/newsletter', '/media', '/speaking', '/coaching', '/work-with-avian', '/contact', '/now',
+  '/playbooks', '/playbooks/building-a-sales-team-from-zero', '/playbooks/the-owners-exit-playbook', '/newsletter', '/media', '/speaking', '/coaching', '/life', '/work-with-avian', '/contact', '/now',
   '/topics/deals', '/topics/systems', '/topics/performance', '/topics/media', '/topics/life', '/topics/tag/sales-leadership', '/privacy', '/terms', '/accessibility',
   '/thanks?form=newsletter', '/thanks?form=playbook&playbook=the-big-deal-playbook', '/newsletter/confirmed?status=confirmed', '/newsletter/unsubscribe',
 ];
@@ -31,11 +31,13 @@ test('404 page is branded and returns 404', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Start here' }).first()).toBeVisible();
 });
 
-test('home: face-forward hero, promise, proof with the Tricity footnote, ventures', async ({ page }) => {
+test('home: face-forward hero, promise, proof with the acquisition note, ventures', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('h1')).toContainText('Build the team');
   await expect(page.locator('img[alt^="Avian Singh"]').first()).toBeVisible();
-  await expect(page.locator('#fn-tricity')).toContainText('brokerage services provided by Billion Realty Inc., Brokerage.');
+  await expect(page.locator('#fn-acquisition')).toContainText('not a Westridge transaction');
+  await expect(page.locator('body')).not.toContainText(/HUCON|Billion|Tricity|Crosslinx|Eglinton|Ashbridges/);
+  await expect(page.getByText('100+', { exact: true }).first()).toBeVisible();
   await expect(page.getByTestId('venture-westridge')).toHaveAttribute('href', /utm_source=aviansingh\.com/);
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   const person = ld.map((t) => JSON.parse(t)).flat().find((x) => x['@type'] === 'Person');
@@ -134,4 +136,38 @@ test('mobile menu opens and lists the main pages', async ({ page, isMobile }) =>
   await page.goto('/');
   await page.getByText('Menu', { exact: true }).click();
   await expect(page.getByRole('navigation', { name: 'Mobile' }).getByRole('link', { name: 'Speaking' })).toBeVisible();
+});
+
+test('coaching: clip has a poster, controls and a pause button; reduced motion never autoplays', async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto('/coaching');
+  const v = page.locator('video');
+  await expect(v).toHaveAttribute('poster', /alpha-training-garage-poster\.jpg/);
+  await expect(v).toHaveAttribute('controls', '');
+  await expect(page.getByRole('button', { name: 'Play' })).toBeVisible();
+  await v.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(600);
+  expect(await v.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
+  await ctx.close();
+});
+
+test('about: family photo appears once, captioned only "Family first."; never on other pages', async ({ page }) => {
+  await page.goto('/about');
+  await expect(page.locator('img[src*="family-first"]')).toHaveCount(1);
+  await expect(page.locator('figcaption', { hasText: 'Family first.' })).toHaveText('Family first.');
+  for (const path of ['/', '/life', '/speaking', '/coaching']) {
+    await page.goto(path);
+    await expect(page.locator('img[src*="family-first"]')).toHaveCount(0);
+  }
+});
+
+test('unconfirmed media stays hidden', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByTestId('venture-hot-foot')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('Hot Foot');
+  await page.goto('/coaching');
+  await expect(page.locator('img[src*="alpha-training-field"]')).toHaveCount(0);
+  await page.goto('/media');
+  await expect(page.locator('body')).not.toContainText('Eusébio');
 });

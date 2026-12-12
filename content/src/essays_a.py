@@ -1,7 +1,7 @@
 # Essays, part A: Deals & business. Generated into content/essays.json by content/src/build.py.
 # Rules: verified facts only (strategy/02 proof inventory); opinions labelled; no invented anecdotes, quotes or numbers.
 D = '2026-12-12'
-TRICITY_FN = 'Advised by Avian Singh as strategic advisor to Billion Group; brokerage services provided by Billion Realty Inc., Brokerage.'
+TRICITY_FN = 'Closed by Avian Singh as strategic advisor to a real estate and investment group, before he founded Westridge; not a Westridge transaction.'
 
 ESSAYS = [
 {
@@ -10,7 +10,7 @@ ESSAYS = [
  'dek': 'A big pipeline feels like progress. Often it is a list of maybes hiding a weak quarter. Four stage rules that keep it honest.',
  'pillar': 'deals', 'tags': ['pipeline', 'sales-leadership', 'deal-discipline'], 'date': D, 'featured': True,
  'body': [
-  {'type': 'p', 'text': 'I have built a $1.2 billion pipeline. As strategic advisor to Billion Group, a $1B+ real estate and investment group, I built the commercial function from nothing, and the pipeline of acquisitions and developments was one of the things it produced. So I say this with some affection for big numbers: a pipeline is not revenue, and the bigger it gets, the easier it is to forget that.'},
+  {'type': 'p', 'text': 'I have built a $1.2 billion pipeline. As strategic advisor to a $1B+ real estate and investment group, I built the commercial function from nothing, and the pipeline of acquisitions and developments was one of the things it produced. So I say this with some affection for big numbers: a pipeline is not revenue, and the bigger it gets, the easier it is to forget that.'},
   {'type': 'p', 'text': 'A pipeline is a list of maybes. Revenue is a signed yes. Everything between the two is judgement, and judgement drifts in one direction: towards optimism. Nobody wants to be the person who deletes a nine-figure opportunity from the board.'},
   {'type': 'rule', 'text': 'A pipeline is a list of maybes. Revenue is a signed yes.'},
   {'type': 'h2', 'text': 'Why pipelines inflate'},
@@ -48,7 +48,7 @@ ESSAYS = [
  'dek': 'Big deals rarely die on price. They die because someone at the table cannot say yes. How to map every yes before you need it.',
  'pillar': 'deals', 'tags': ['closing', 'deal-discipline', 'negotiation'], 'date': D,
  'body': [
-  {'type': 'p', 'text': 'As strategic advisor to Billion Group I worked alongside firms such as CBRE, Brookfield and Plaza, and closed the CA$40 million Tricity Plaza acquisition with Plaza REIT. (Advised as strategic advisor to Billion Group; brokerage services were provided by Billion Realty Inc., Brokerage.) I will not share the inside of any transaction here. What I can share is the principle I took from that kind of work, because it applies to every complex deal I have seen.'},
+  {'type': 'p', 'text': 'As strategic advisor to a $1B+ real estate and investment group I worked alongside national brokerages and institutional investors, and closed a CA$40 million retail plaza acquisition with a public REIT. (Closed in that advisory role, before I founded Westridge.) I will not share the inside of any transaction here. What I can share is the principle I took from that kind of work, because it applies to every complex deal I have seen.'},
   {'type': 'rule', 'text': 'A deal does not close when the buyer and seller agree. It closes when every party who can stop it has a reason to say yes.'},
   {'type': 'p', 'text': 'Most people prepare for the negotiation in front of them: buyer against seller, number against number. But on any deal of size, there are more people at the table than the two names on the agreement. Lenders, boards, investment committees, brokerages, lawyers, landlords, tenants, regulators, partners, and the internal champion who has to defend the deal when you are not in the room. Each of them can delay it. Several can kill it.'},
   {'type': 'h2', 'text': 'Map the yeses early'},
@@ -82,7 +82,7 @@ ESSAYS = [
  'dek': 'Entering a new market, the first job is not awareness. It is a handful of buyers who will take a risk on you. How to sequence it.',
  'pillar': 'deals', 'tags': ['market-entry', 'sales-leadership', 'hiring'], 'date': D,
  'body': [
-  {'type': 'p', 'text': 'As Director of Sales at HUCON I led the company\'s North American market entry. The work put us into Toronto transit and infrastructure, with clients and projects including Graham, Crosslinx Transit Solutions on the Eglinton Crosstown, and Ashbridges Bay, and over time a 13-person sales team and more than $3 billion in sales volume. Projects of that kind are large and public: the Eglinton Crosstown, for example, was contracted in 2015 as a 19-kilometre line with 25 stations and stops.'},
+  {'type': 'p', 'text': 'As Director of Sales I led an infrastructure company\'s North American market entry. The work put us into major Toronto transit and infrastructure projects, and over time I built a 13-person sales team that generated more than $3 billion in sales volume. Projects of that kind are large, public and run by consortia, with many parties who each have to say yes.'},
   {'type': 'p', 'text': 'I am not going to tell you how a particular contract was won. I will tell you the conclusion I hold about market entry, because it is the opposite of what many companies do first.'},
   {'type': 'rule', 'text': 'In a new market, your first customers buy you before they buy your product.'},
   {'type': 'h2', 'text': 'Why marketing-first entry stalls'},
@@ -98,7 +98,7 @@ ESSAYS = [
   ]},
   {'type': 'h2', 'text': 'The hiring trap'},
   {'type': 'p', 'text': 'The temptation in a new market is to hire a full team on day one, so the market sees you are serious. I think that is backwards. A large team without proof burns cash and morale at the same time. Build the first proof with a small, senior group, then build the team. I wrote about that sequence in [Building a sales team from zero](/writing/building-a-sales-team-from-zero).'},
-  {'type': 'note', 'text': 'My perspective from leading a North American market entry. Project facts are from public sources listed below; no client information is shared.'}
+  {'type': 'note', 'text': 'My perspective from leading a North American market entry. No client, project or employer information is shared.'}
  ],
  'framework': {'title': 'Market entry, in order', 'steps': [
   {'title': 'Name the first ten accounts', 'text': 'Names, not segments: the buyers whose yes makes the next ten easier.'},
@@ -107,10 +107,7 @@ ESSAYS = [
   {'title': 'Turn the first win into proof', 'text': 'With permission, the first reference beats any campaign.'},
   {'title': 'Then scale team and marketing', 'text': 'Hire behind proof; let marketing amplify what is already true.'}
  ]},
- 'sources': [
-  {'title': 'Contract awarded for Crosstown LRT', 'publisher': 'Infrastructure Ontario', 'url': 'https://infrastructureontario.ca/Contract-Awarded-for-Crosstown-LRT-Eglinton-Crosstown-LRT/', 'date': '2015-11-03'},
-  {'title': 'Ashbridges Bay Treatment Plant', 'publisher': 'City of Toronto', 'url': 'https://www.toronto.ca/services-payments/water-environment/managing-sewage-in-toronto/wastewater-treatment-plants/ashbridges-bay-treatment-plant/', 'date': None}
- ],
+ 'sources': [],
  'next': {'label': 'Get the playbook: Building a Sales Team From Zero', 'href': '/playbooks/building-a-sales-team-from-zero'}
 },
 {
@@ -166,7 +163,7 @@ ESSAYS = [
   {'type': 'p', 'text': 'Using that record is legitimate. Blurring it is not. The line between the two is where a lot of new firms lose the trust they were trying to build. These are the rules I hold myself to.'},
   {'type': 'h2', 'text': 'Five rules'},
   {'type': 'ol', 'items': [
-   '**Say where the work was done.** My Tricity Plaza credential reads, every time, with its footnote: advised as strategic advisor to Billion Group, with brokerage services provided by Billion Realty Inc., Brokerage. It is my credential; it was not a Westridge transaction, and nobody should be left to assume it was.',
+   '**Say in what capacity the work was done.** My CA$40 million acquisition credential reads, every time, with its note: closed as strategic advisor to a real estate and investment group, before I founded Westridge. It is my credential; it was not a Westridge transaction, and nobody should be left to assume it was.',
    '**Use the capacity you actually held.** Strategic advisor is not principal. Director of Sales is not owner. The title you held is part of the fact.',
    '**Never name a party who has not agreed to be named.** The buyer on that acquisition is not named anywhere I publish, because there is no consent to name them.',
    '**Be careful with "we".** "We closed" implies the current firm. "I advised on" or "the team I led" is usually more accurate, and readers notice the difference.',
@@ -181,7 +178,7 @@ ESSAYS = [
   {'type': 'note', 'text': 'Credential footnote: ' + TRICITY_FN}
  ],
  'framework': {'title': 'Borrow trust honestly', 'steps': [
-  {'title': 'Say where the work was done', 'text': 'Name the firm and capacity. The footnote is part of the credential.'},
+  {'title': 'Say in what capacity', 'text': 'State the role and when. The footnote is part of the credential.'},
   {'title': 'Use the title you held', 'text': 'Advisor is not principal; director is not owner.'},
   {'title': 'Name only who consented', 'text': 'No consent, no name. Ever.'},
   {'title': 'Be careful with "we"', 'text': '"I advised" or "the team I led" is usually the accurate phrase.'},

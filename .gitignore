@@ -20,3 +20,6 @@ lighthouse-reports/*.html
 # Environment files hold secrets. Only the template is committed.
 .env*
 !.env.example
+
+# Photos not cleared for publication (repository is public): docs/COMPLIANCE.md P-18 to P-20
+media/pending/

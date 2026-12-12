@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { fmtDate, SectionHead } from '@/components/blocks';
 import { getMedia, getProof, type MediaItem } from '@/lib/content';
+import { EUSEBIO, showEusebio } from '@/lib/flags';
 import { pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({ title: 'Media: video, podcast, shorts and interviews', description: 'Video, podcasts, short clips, interviews and press featuring Avian Singh, as they are published. Plus the media kit.', path: '/media' });
@@ -55,6 +56,13 @@ export default function Media() {
       <section className="section-tight">
         <div className="wrap">
           <SectionHead title="Press" />
+          {/* Moments: hidden until Avian confirms the article URL and which player he is (src/lib/flags.ts, COMPLIANCE P-21).
+              Links to the article; the publication's photo is never republished here. */}
+          {showEusebio() ? (
+            <p style={{ marginBottom: '1.5rem' }} data-testid="moment-eusebio">
+              <a className="link" href={EUSEBIO.url}>{EUSEBIO.title}</a> <span className="muted">({EUSEBIO.position})</span>
+            </p>
+          ) : null}
           {press.length ? (
             <ul className="list">
               {press.map((m) => (

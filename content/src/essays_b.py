@@ -9,7 +9,7 @@ ESSAYS = [
  'dek': 'I have built a 13-person sales team and a commercial function from zero to 10+. The order you fill the seats matters more than who you hire first.',
  'pillar': 'systems', 'tags': ['hiring', 'sales-leadership', 'team-building'], 'date': D, 'featured': True,
  'body': [
-  {'type': 'p', 'text': 'Twice I have built a commercial team where there was none. At HUCON, as Director of Sales, I built and led a 13-person sales team through the company\'s North American market entry. As strategic advisor to Billion Group, a $1B+ real estate and investment group, I built the commercial function from zero to more than ten people.'},
+  {'type': 'p', 'text': 'Twice I have built a commercial team where there was none. As Director of Sales, I built and led a 13-person sales team through an infrastructure company\'s North American market entry. As strategic advisor to a $1B+ real estate and investment group, I built the commercial function from zero to more than ten people.'},
   {'type': 'p', 'text': 'Different industries, same lesson: the sequence of seats matters more than the brilliance of any single hire. Fill them in the wrong order and good people fail. Fill them in the right order and ordinary weeks start producing extraordinary results.'},
   {'type': 'rule', 'text': 'Hire for the bottleneck you have, not the org chart you want.'},
   {'type': 'h2', 'text': 'Before the first hire'},
@@ -55,7 +55,7 @@ ESSAYS = [
  'body': [
   {'type': 'p', 'text': 'Most sales leaders were good sellers first. That is how they got the job. It is also the trap. Under pressure, a promoted closer does what made them successful: they jump into the deal and close it themselves. The quarter gets saved. The team learns nothing, and next quarter needs saving again.'},
   {'type': 'rule', 'text': 'A seller is measured by their deals. A leader is measured by the deals that close without them.'},
-  {'type': 'p', 'text': 'Leading the 13-person team at HUCON taught me that the leverage is not in any single deal. It is in the system that every deal runs through. In my view, there are five parts of that system that only the leader can own.'},
+  {'type': 'p', 'text': 'Leading that 13-person sales team taught me that the leverage is not in any single deal. It is in the system that every deal runs through. In my view, there are five parts of that system that only the leader can own.'},
   {'type': 'h2', 'text': 'Five things only the leader builds'},
   {'type': 'ol', 'items': [
    '**A definition of a good deal.** Who you sell to, who you walk away from, and why. Without it, every seller chases everything.',

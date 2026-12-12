@@ -20,7 +20,9 @@ OUT = ROOT / 'brand'
 PUB = ROOT / 'public/brand'
 EXTRA = Path(os.environ['BRAND_OUT']) if os.environ.get('BRAND_OUT') else None
 
-INK, PAPER, NIGHT, SIGNAL, EMBER, STONE, LINE, ASH = '#121211', '#FAF8F4', '#0C0C0B', '#FF5A1F', '#B8360E', '#5F5B54', '#E6E1D8', '#A8A399'
+# Brand v2, Noir & Brass (docs/BRAND.md). SIGNAL is Brass, EMBER is Bronze; names kept from v1.
+INK, PAPER, NIGHT, SIGNAL, EMBER, STONE, LINE, ASH = '#111110', '#F6F1E7', '#0A0A0A', '#C9A35C', '#7A5A24', '#5A554C', '#DED6C6', '#ABA597'
+SERIF = 'Source Serif 4'
 
 
 def font(weight):
@@ -57,7 +59,8 @@ def svg(w, h, body, title):
 
 
 def wordmark(fill, size=100):
-    paths, w, cap = outline('AVIAN SINGH', 900, size, -0.01)
+    # v2: Archivo SemiBold, wide tracking (0.28em): quiet, tailored, confident.
+    paths, w, cap = outline('AVIAN SINGH', 600, size, 0.28)
     pad = 0
     return w + pad * 2, cap, f'<g fill="{fill}" transform="translate({pad} {cap:.2f})">{paths}</g>'
 
@@ -93,7 +96,8 @@ def render(svg_path: Path, png_path: Path, w=None):
     subprocess.run(args, check=True)
 
 
-def portrait_uri(kind='colour'):
+def portrait_uri(kind='hero'):
+    """Portrait for templates: the office portrait (hero). Never the family photo (docs/COMPLIANCE.md P-22)."""
     p = ROOT / f'public/people/avian-singh-{kind}.jpg'
     return 'data:image/jpeg;base64,' + base64.b64encode(p.read_bytes()).decode()
 
@@ -105,11 +109,11 @@ def main():
         w, h, body = wordmark(fill)
         write(logos / f'wordmark-{name}.svg', svg(w, h, body, 'Avian Singh'))
     # Monograms
-    variants = {'ink': (INK, PAPER, SIGNAL), 'paper': (PAPER, INK, EMBER), 'signal': (SIGNAL, INK, PAPER), 'clear-ink': (None, INK, SIGNAL)}
+    variants = {'ink': (NIGHT, PAPER, SIGNAL), 'paper': (PAPER, INK, EMBER), 'signal': (SIGNAL, INK, PAPER), 'clear-ink': (None, INK, EMBER)}
     for name, (tile, letters, slash) in variants.items():
         write(logos / f'monogram-{name}.svg', svg(512, 512, monogram(tile, letters, slash), 'A/S, Avian Singh monogram'))
     # Horizontal lockup: monogram tile + wordmark
-    for name, (tile, txt, slash) in {'ink-on-paper': (INK, INK, SIGNAL), 'paper-on-night': (SIGNAL, PAPER, PAPER)}.items():
+    for name, (tile, txt, slash) in {'ink-on-paper': (NIGHT, INK, SIGNAL), 'paper-on-night': (SIGNAL, PAPER, NIGHT)}.items():
         ww, wh, wbody = wordmark(txt, 100)
         tilesize = 150
         mono = monogram(tile, PAPER if name == 'ink-on-paper' else INK, slash, tilesize)
@@ -118,7 +122,7 @@ def main():
         body = f'<g>{mono}</g><g transform="translate({tilesize + gap} {(tilesize - wh) / 2:.1f})">{wbody}</g>'
         write(logos / f'lockup-{name}.svg', svg(total_w, tilesize, body, 'Avian Singh'))
     # Favicon / app icon (ink tile)
-    write(ROOT / 'src/app/icon.svg', svg(512, 512, monogram(INK, PAPER, SIGNAL), 'Avian Singh'))
+    write(ROOT / 'src/app/icon.svg', svg(512, 512, monogram(NIGHT, PAPER, SIGNAL), 'Avian Singh'))
     for f in ['wordmark-ink.svg', 'wordmark-paper.svg', 'monogram-ink.svg', 'monogram-signal.svg', 'lockup-ink-on-paper.svg', 'lockup-paper-on-night.svg']:
         write(PUB / f, (logos / f).read_text())
     for f in ['monogram-ink.svg', 'monogram-signal.svg']:
@@ -126,32 +130,34 @@ def main():
 
     # LinkedIn banner 1584x396. LinkedIn's profile photo covers the lower-left on desktop and the centre-left on
     # mobile, so the type sits right of x=560.
-    ww, wh, wb = wordmark(PAPER, 64)
+    ww, wh, wb = wordmark(PAPER, 30)
     banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1584" height="396" viewBox="0 0 1584 396">
 <rect width="1584" height="396" fill="{NIGHT}"/>
-<rect x="0" y="0" width="1584" height="8" fill="{SIGNAL}"/>
-<g transform="translate(600 92)">{wb}</g>
-<text x="600" y="210" font-family="Archivo" font-weight="800" font-size="46" fill="{PAPER}" letter-spacing="-0.5">Build the team. Close the deal. <tspan fill="{SIGNAL}">Show the work.</tspan></text>
-<text x="600" y="262" font-family="Archivo" font-weight="500" font-size="24" fill="{ASH}">Deals &amp; business · Systems &amp; how-to · High performance · Speaking</text>
-<text x="600" y="330" font-family="Archivo" font-weight="700" font-size="24" fill="{PAPER}" letter-spacing="1">AVIANSINGH.COM  <tspan fill="{SIGNAL}">/</tspan>  THE CLOSE, EVERY OTHER SUNDAY</text>
+<rect x="600" y="70" width="64" height="1.5" fill="{SIGNAL}"/>
+<g transform="translate(600 96)">{wb}</g>
+<text x="600" y="204" font-family="{SERIF}" font-weight="600" font-size="46" fill="{PAPER}" letter-spacing="-0.8">Build the team. Close the deal. <tspan font-style="italic" font-weight="400" fill="{SIGNAL}">Show the work.</tspan></text>
+<text x="600" y="256" font-family="Archivo" font-weight="500" font-size="22" fill="{ASH}">100+ businesses consulted on · Acquisitions &amp; dispositions · Commercial real estate · High performance</text>
+<text x="600" y="330" font-family="Archivo" font-weight="600" font-size="18" fill="{PAPER}" letter-spacing="5">AVIANSINGH.COM  <tspan fill="{SIGNAL}">/</tspan>  THE CLOSE, EVERY OTHER SUNDAY</text>
 </svg>'''
     write(OUT / 'linkedin/linkedin-banner-1584x396.svg', banner)
     render(OUT / 'linkedin/linkedin-banner-1584x396.svg', OUT / 'linkedin/linkedin-banner-1584x396.png')
 
-    portrait = portrait_uri('colour')
-    portrait_bw = portrait_uri('bw')
+    portrait = portrait_uri('hero')
+    portrait_bw = portrait_uri('bw')  # studio headshot crop, black and white
     mono_small = monogram(SIGNAL, INK, PAPER, 96)
 
     # OG template 1200x630 (the site generates per-page cards with next/og in the same layout)
     og = f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="{NIGHT}"/>
-<image href="{portrait}" x="760" y="0" width="440" height="550" preserveAspectRatio="xMidYMid slice"/>
-<rect x="760" y="550" width="440" height="80" fill="{SIGNAL}"/>
-<text x="790" y="600" font-family="Archivo" font-weight="800" font-size="26" fill="{INK}">AVIANSINGH.COM</text>
-<g transform="translate(64 56)">{mono_small}</g>
-<text x="64" y="232" font-family="Archivo" font-weight="700" font-size="20" fill="{SIGNAL}" letter-spacing="3">ESSAY · SYSTEMS &amp; HOW-TO</text>
-<text font-family="Archivo" font-weight="900" font-size="64" fill="{PAPER}" letter-spacing="-1"><tspan x="64" y="310">Title of the</tspan><tspan x="64" y="380">piece goes here</tspan><tspan x="64" y="450">in three lines</tspan></text>
-<text x="64" y="560" font-family="Archivo" font-weight="600" font-size="24" fill="{ASH}">Avian Singh</text>
+<image href="{portrait}" x="760" y="0" width="440" height="550" preserveAspectRatio="xMidYMin slice"/>
+<rect x="760" y="550" width="440" height="2" fill="{SIGNAL}"/>
+<text x="790" y="600" font-family="Archivo" font-weight="600" font-size="20" fill="{PAPER}" letter-spacing="5.6">AVIANSINGH.COM</text>
+<rect x="64" y="56" width="60" height="60" fill="none" stroke="{SIGNAL}" stroke-width="1"/>
+<text x="94" y="94" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="22" fill="{PAPER}">A<tspan fill="{SIGNAL}">/</tspan>S</text>
+<text x="144" y="94" font-family="Archivo" font-weight="600" font-size="22" fill="{PAPER}" letter-spacing="6">AVIAN SINGH</text>
+<text x="64" y="232" font-family="Archivo" font-weight="600" font-size="18" fill="{SIGNAL}" letter-spacing="4.3">ESSAY · SYSTEMS &amp; HOW-TO</text>
+<text font-family="{SERIF}" font-weight="600" font-size="62" fill="{PAPER}" letter-spacing="-1.5"><tspan x="64" y="310">Title of the</tspan><tspan x="64" y="380">piece goes here</tspan><tspan x="64" y="450">in three lines</tspan></text>
+<text x="64" y="560" font-family="{SERIF}" font-style="italic" font-size="24" fill="{ASH}">Build the team. Close the deal. Show the work.</text>
 </svg>'''
     write(OUT / 'og/og-template-1200x630.svg', og)
     render(OUT / 'og/og-template-1200x630.svg', OUT / 'og/og-template-1200x630.png')
@@ -160,11 +166,11 @@ def main():
     social = OUT / 'social'
     quote = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
 <rect width="1080" height="1350" fill="{PAPER}"/>
-<rect x="0" y="0" width="1080" height="16" fill="{SIGNAL}"/>
-<text x="80" y="300" font-family="Archivo" font-weight="900" font-size="220" fill="{SIGNAL}">“</text>
-<text font-family="Archivo" font-weight="900" font-size="84" fill="{INK}" letter-spacing="-1.5"><tspan x="80" y="460">A pipeline is a</tspan><tspan x="80" y="560">list of maybes.</tspan><tspan x="80" y="660">Revenue is a</tspan><tspan x="80" y="760">signed yes.</tspan></text>
+<rect x="80" y="80" width="80" height="2" fill="{EMBER}"/>
+<text x="80" y="300" font-family="{SERIF}" font-style="italic" font-size="240" fill="{EMBER}">“</text>
+<text font-family="{SERIF}" font-weight="600" font-size="84" fill="{INK}" letter-spacing="-1.5"><tspan x="80" y="460">A pipeline is a</tspan><tspan x="80" y="560">list of maybes.</tspan><tspan x="80" y="660">Revenue is a</tspan><tspan x="80" y="760">signed yes.</tspan></text>
 <line x1="80" y1="1130" x2="1000" y2="1130" stroke="{INK}" stroke-width="2"/>
-<text x="80" y="1200" font-family="Archivo" font-weight="800" font-size="34" fill="{INK}">AVIAN SINGH</text>
+<text x="80" y="1200" font-family="Archivo" font-weight="600" font-size="28" fill="{INK}" letter-spacing="8">AVIAN SINGH</text>
 <text x="80" y="1248" font-family="Archivo" font-weight="500" font-size="28" fill="{STONE}">aviansingh.com</text>
 </svg>'''
     write(social / 'quote-card-1080x1350.svg', quote)
@@ -172,43 +178,45 @@ def main():
 <rect width="1080" height="1350" fill="{NIGHT}"/>
 <image href="{portrait_bw}" x="600" y="600" width="480" height="505" preserveAspectRatio="xMidYMid slice"/>
 <text x="80" y="160" font-family="Archivo" font-weight="700" font-size="30" fill="{SIGNAL}" letter-spacing="4">PLAYBOOK</text>
-<text font-family="Archivo" font-weight="900" font-size="104" fill="{PAPER}" letter-spacing="-2"><tspan x="80" y="300">BUILDING A</tspan><tspan x="80" y="410">SALES TEAM</tspan><tspan x="80" y="520" fill="{SIGNAL}">FROM ZERO</tspan></text>
+<text font-family="{SERIF}" font-weight="600" font-size="104" fill="{PAPER}" letter-spacing="-2"><tspan x="80" y="300">Building a</tspan><tspan x="80" y="410">sales team</tspan><tspan x="80" y="520" font-style="italic" font-weight="400" fill="{SIGNAL}">from zero</tspan></text>
 <text font-family="Archivo" font-weight="500" font-size="34" fill="{ASH}"><tspan x="80" y="640">The first ten seats,</tspan><tspan x="80" y="686">in order.</tspan></text>
-<rect x="0" y="1105" width="1080" height="245" fill="{SIGNAL}"/>
-<text x="80" y="1210" font-family="Archivo" font-weight="900" font-size="48" fill="{INK}">AVIAN SINGH</text>
-<text x="80" y="1270" font-family="Archivo" font-weight="600" font-size="30" fill="{INK}">Swipe for the system  →</text>
+<rect x="0" y="1105" width="1080" height="2" fill="{SIGNAL}"/>
+<text x="80" y="1210" font-family="Archivo" font-weight="600" font-size="36" fill="{PAPER}" letter-spacing="10">AVIAN SINGH</text>
+<text x="80" y="1270" font-family="{SERIF}" font-style="italic" font-size="32" fill="{SIGNAL}">Swipe for the system  →</text>
 </svg>'''
     write(social / 'carousel-cover-1080x1350.svg', cover)
     slide = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
 <rect width="1080" height="1350" fill="{PAPER}"/>
-<text x="80" y="300" font-family="Archivo" font-weight="900" font-size="260" fill="{SIGNAL}">02</text>
-<text font-family="Archivo" font-weight="900" font-size="76" fill="{INK}" letter-spacing="-1"><tspan x="80" y="470">Hire the closer</tspan><tspan x="80" y="560">before the</tspan><tspan x="80" y="650">manager.</tspan></text>
+<text x="80" y="300" font-family="{SERIF}" font-weight="600" font-size="260" fill="{EMBER}">02</text>
+<text font-family="{SERIF}" font-weight="600" font-size="76" fill="{INK}" letter-spacing="-1"><tspan x="80" y="470">Hire the closer</tspan><tspan x="80" y="560">before the</tspan><tspan x="80" y="650">manager.</tspan></text>
 <text font-family="Source Serif 4" font-size="38" fill="{STONE}"><tspan x="80" y="780">One line of explanation goes here,</tspan><tspan x="80" y="830">in the serif, at most three lines.</tspan></text>
-<text x="80" y="1260" font-family="Archivo" font-weight="800" font-size="28" fill="{INK}">AVIAN SINGH  <tspan fill="{EMBER}">/</tspan>  2 of 8</text>
+<text x="80" y="1260" font-family="Archivo" font-weight="600" font-size="24" fill="{INK}" letter-spacing="6">AVIAN SINGH  <tspan fill="{EMBER}">/</tspan>  2 of 8</text>
 </svg>'''
     write(social / 'carousel-slide-1080x1350.svg', slide)
     thumb = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
-<rect width="1280" height="720" fill="{SIGNAL}"/>
-<image href="{portrait}" x="740" y="0" width="540" height="720" preserveAspectRatio="xMidYMid slice"/>
-<text font-family="Archivo" font-weight="900" font-size="92" fill="{INK}" letter-spacing="-2"><tspan x="60" y="250">FIVE WORDS</tspan><tspan x="60" y="350">MAXIMUM</tspan><tspan x="60" y="450" fill="{PAPER}">ON A THUMB</tspan></text>
-<g transform="translate(60 590)">{monogram(INK, PAPER, SIGNAL, 80)}</g>
+<rect width="1280" height="720" fill="{NIGHT}"/>
+<image href="{portrait}" x="740" y="0" width="540" height="720" preserveAspectRatio="xMidYMin slice"/>
+<rect x="740" y="0" width="2" height="720" fill="{SIGNAL}"/>
+<text font-family="{SERIF}" font-weight="600" font-size="96" fill="{PAPER}" letter-spacing="-2"><tspan x="60" y="250">Five words</tspan><tspan x="60" y="350">maximum</tspan><tspan x="60" y="450" font-style="italic" font-weight="400" fill="{SIGNAL}">on a thumb</tspan></text>
+<text x="60" y="620" font-family="Archivo" font-weight="600" font-size="24" fill="{PAPER}" letter-spacing="7">AVIAN SINGH</text>
 </svg>'''
     write(social / 'youtube-thumbnail-1280x720.svg', thumb)
     story = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
 <rect width="1080" height="1920" fill="{NIGHT}"/>
 <image href="{portrait}" x="0" y="0" width="1080" height="1100" preserveAspectRatio="xMidYMin slice"/>
+<rect x="0" y="1098" width="1080" height="2" fill="{SIGNAL}"/>
 <rect x="0" y="1100" width="1080" height="820" fill="{NIGHT}"/>
-<text x="80" y="1220" font-family="Archivo" font-weight="700" font-size="34" fill="{SIGNAL}" letter-spacing="4">NEW ESSAY</text>
-<text font-family="Archivo" font-weight="900" font-size="92" fill="{PAPER}" letter-spacing="-1.5"><tspan x="80" y="1340">Pipeline is</tspan><tspan x="80" y="1440">not revenue.</tspan></text>
-<rect x="80" y="1600" width="920" height="120" fill="{SIGNAL}"/>
-<text x="540" y="1678" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="40" fill="{INK}">READ IT AT AVIANSINGH.COM</text>
+<text x="80" y="1220" font-family="Archivo" font-weight="600" font-size="30" fill="{SIGNAL}" letter-spacing="7">NEW ESSAY</text>
+<text font-family="{SERIF}" font-weight="600" font-size="96" fill="{PAPER}" letter-spacing="-1.5"><tspan x="80" y="1340">Pipeline is</tspan><tspan x="80" y="1440">not revenue.</tspan></text>
+<rect x="80" y="1600" width="920" height="120" fill="none" stroke="{SIGNAL}" stroke-width="2"/>
+<text x="540" y="1672" text-anchor="middle" font-family="Archivo" font-weight="600" font-size="30" fill="{PAPER}" letter-spacing="6">READ IT AT AVIANSINGH.COM</text>
 </svg>'''
     write(social / 'story-1080x1920.svg', story)
     pod = f'''<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="3000" viewBox="0 0 3000 3000">
 <rect width="3000" height="3000" fill="{NIGHT}"/>
 <image href="{portrait_bw}" x="1200" y="600" width="1800" height="2400" preserveAspectRatio="xMidYMid slice"/>
-<text font-family="Archivo" font-weight="900" font-size="420" fill="{PAPER}" letter-spacing="-8"><tspan x="160" y="700">THE</tspan><tspan x="160" y="1100" fill="{SIGNAL}">CLOSE</tspan></text>
-<text x="160" y="1350" font-family="Archivo" font-weight="700" font-size="120" fill="{PAPER}">with Avian Singh</text>
+<text font-family="{SERIF}" font-weight="600" font-size="440" fill="{PAPER}" letter-spacing="-8"><tspan x="160" y="700">The</tspan><tspan x="160" y="1100" font-style="italic" font-weight="400" fill="{SIGNAL}">Close</tspan></text>
+<text x="160" y="1350" font-family="Archivo" font-weight="600" font-size="90" fill="{PAPER}" letter-spacing="22">AVIAN SINGH</text>
 </svg>'''
     write(social / 'podcast-cover-3000x3000.svg', pod)
     for f in ['quote-card-1080x1350', 'carousel-cover-1080x1350', 'carousel-slide-1080x1350', 'youtube-thumbnail-1280x720', 'story-1080x1920']:

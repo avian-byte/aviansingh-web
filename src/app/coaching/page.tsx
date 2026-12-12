@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { SectionHead } from '@/components/blocks';
+import { Photo, SectionHead } from '@/components/blocks';
+import { CoachingClip } from '@/components/CoachingClip';
+import { FIELD_PHOTO, FLAGS } from '@/lib/flags';
 import { LeadForm } from '@/components/forms/LeadForm';
 import { ALPHA } from '@/lib/proof';
 import { pageMeta } from '@/lib/seo';
@@ -8,7 +10,7 @@ import { TestimonialBand } from '@/components/Testimonials';
 
 export const metadata = pageMeta({
   title: 'Coaching: Alpha Training soccer performance',
-  description: 'Alpha Training, founded by Avian Singh in 2020: soccer performance coaching in the Greater Toronto Area. Physical, technical and mental performance trained as one system, ages 8 to advanced competitive.',
+  description: 'Alpha Training, Avian Singh’s passion, founded in 2020: soccer performance coaching in the Greater Toronto Area. Physical, technical and mental performance trained as one system, ages 8 to advanced competitive.',
   path: '/coaching',
 });
 
@@ -19,9 +21,9 @@ export default function Coaching() {
         <div className="wrap stack-lg">
           <Breadcrumbs items={[{ name: 'Coaching', path: '/coaching' }]} />
           <p className="eyebrow">High performance · {ALPHA.name}</p>
-          <h1 className="h1">Train the whole athlete. Body, skill and mind, as one system.</h1>
+          <h1 className="h1">Train the whole athlete. <em>Body, skill and mind, as one system.</em></h1>
           <p className="lead">
-            I founded {ALPHA.name} in {ALPHA.since}. It has grown entirely by referral. I coach athletes from age 8 through advanced competitive levels in the Greater Toronto Area.
+            {ALPHA.passion} I founded it in {ALPHA.since}, and it has grown entirely by referral. I coach athletes from age 8 through advanced competitive levels in the Greater Toronto Area.
           </p>
           <div className="btn-row">
             <a href="#enquire" className="btn">Enquire about coaching</a>
@@ -40,6 +42,26 @@ export default function Coaching() {
           </ul>
         </div>
       </section>
+      {FLAGS.coachingVideo ? (
+        <section className="section-tight" aria-labelledby="session-title">
+          <div className="wrap split">
+            <div className="stack">
+              <p className="eyebrow">Inside a session</p>
+              <h2 id="session-title" className="h2">Small group. Full attention.</h2>
+              <p className="muted">A group floor drill: every athlete coached in real time, the exercise adjusted as I watch.</p>
+            </div>
+            <CoachingClip caption="An Alpha Training small-group session." />
+          </div>
+        </section>
+      ) : null}
+      {/* Field photo with two athletes: hidden until parents' written consent is recorded (COMPLIANCE P-20). */}
+      {FLAGS.coachingFieldPhoto ? (
+        <section className="section-tight chalk">
+          <div className="wrap">
+            <Photo {...FIELD_PHOTO} className="family" sizes="(min-width: 960px) 30vw, 92vw" />
+          </div>
+        </section>
+      ) : null}
       <section className="section">
         <div className="wrap split">
           <div className="stack">

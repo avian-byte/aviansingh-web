@@ -25,7 +25,7 @@ export default function Speaking() {
           <div className="stack-lg">
             <Breadcrumbs items={[{ name: 'Speaking', path: '/speaking' }]} />
             <p className="eyebrow">Speaking and media</p>
-            <h1 className="h1">Talks that leave a room with a system, not a slogan.</h1>
+            <h1 className="h1">Talks that leave a room with a system, <em>not a slogan.</em></h1>
             <p className="lead">Keynotes, panels, fireside chats, workshops and podcasts on building sales teams, closing big deals, building a firm in public, and high performance.</p>
             <div className="btn-row">
               <a href="#request" className="btn">Request Avian</a>
@@ -94,7 +94,7 @@ export default function Speaking() {
       <TestimonialBand context="media" />
       <section className="section chalk" id="kit">
         <div className="wrap">
-          <SectionHead eyebrow="Media kit" title="Bios and headshots" intro="Use any of these as written. Please keep the footnote with the long bio." />
+          <SectionHead eyebrow="Media kit" title="Bios and headshots" intro="Use any of these as written. Please keep the note with the long bio." />
           <div className="grid g2">
             <div className="stack">
               <CopyBio id="bio-one" label="One line" text={BIOS.oneLine} />
@@ -104,10 +104,12 @@ export default function Speaking() {
             <div className="stack">
               <CopyBio id="bio-long" label="Long bio" text={BIOS.long.join('\n\n')} />
               <div className="card">
-                <p className="meta">Headshots (960 × 1200)</p>
+                <p className="meta">Photos and logo</p>
                 <ul className="ticks">
-                  <li><a className="link" href="/people/avian-singh-colour.jpg" download>Colour headshot (JPG)</a></li>
-                  <li><a className="link" href="/people/avian-singh-bw.jpg" download>Black and white headshot (JPG)</a></li>
+                  <li><a className="link" href="/people/avian-singh-office.jpg" download>Portrait, office, navy suit and tie (JPG, 832 × 1248)</a></li>
+                  <li><a className="link" href="/people/avian-singh-studio.jpg" download>Studio headshot, landscape (JPG, 1248 × 832)</a></li>
+                  <li><a className="link" href="/people/avian-singh-colour.jpg" download>Studio headshot, 4:5 crop (JPG, 960 × 1200)</a></li>
+                  <li><a className="link" href="/people/avian-singh-bw.jpg" download>Black and white headshot (JPG, 960 × 1200)</a></li>
                   <li><a className="link" href="/brand/lockup-ink-on-paper.svg" download>Logo (SVG)</a></li>
                   <li><a className="link" href="/speaking/one-sheet.pdf">Speaker one-sheet (PDF)</a></li>
                 </ul>

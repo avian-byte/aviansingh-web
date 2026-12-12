@@ -11,12 +11,12 @@ import { SITE } from './site';
  * the playbooks and the speaking one-sheet. Archivo for headings, Source Serif for text, a signal rule, the A/S tile.
  */
 const hex = (h: string) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
-export const P = { ink: hex('#121211'), paper: hex('#FAF8F4'), night: hex('#0C0C0B'), signal: hex('#FF5A1F'), ember: hex('#B8360E'), stone: hex('#5F5B54'), ash: hex('#A8A399'), line: hex('#E6E1D8') };
+export const P = { ink: hex('#111110'), paper: hex('#F6F1E7'), night: hex('#0A0A0A'), signal: hex('#C9A35C'), ember: hex('#7A5A24'), stone: hex('#5A554C'), ash: hex('#ABA597'), line: hex('#DED6C6') };
 export const W = 612;
 export const H = 792;
 export const M = 56;
 
-export interface Fonts { black: PDFFont; semi: PDFFont; serif: PDFFont; serifBold: PDFFont }
+export interface Fonts { black: PDFFont; semi: PDFFont; serif: PDFFont; serifBold: PDFFont; display: PDFFont }
 
 export async function newDoc(meta: { title: string; subject: string }) {
   const doc = await PDFDocument.create();
@@ -27,6 +27,7 @@ export async function newDoc(meta: { title: string; subject: string }) {
     semi: await doc.embedFont(await f('archivo-latin-600-normal.woff'), { subset: true }),
     serif: await doc.embedFont(await f('source-serif-4-latin-400-normal.woff'), { subset: true }),
     serifBold: await doc.embedFont(await f('archivo-latin-800-normal.woff'), { subset: true }),
+    display: await doc.embedFont(await f('source-serif-4-latin-600-normal.woff'), { subset: true }),
   };
   const host = SITE.url.replace(/^https?:\/\//, '');
   doc.setTitle(meta.title);
@@ -41,7 +42,7 @@ export async function newDoc(meta: { title: string; subject: string }) {
   return { doc, fonts, host };
 }
 
-export async function portrait(doc: PDFDocument, kind: 'bw' | 'colour' = 'bw'): Promise<PDFImage> {
+export async function portrait(doc: PDFDocument, kind: 'bw' | 'colour' | 'hero' = 'bw'): Promise<PDFImage> {
   return doc.embedJpg(await readFile(path.join(process.cwd(), `public/people/avian-singh-${kind}.jpg`)));
 }
 

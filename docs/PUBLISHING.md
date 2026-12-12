@@ -41,7 +41,7 @@ the thank-you page.
 
 Issues are assembled as a Resend broadcast **draft** (the proposed scheduled task does this). A human sends it from
 Resend after checking: the domain is verified, the footer shows the mailing address and unsubscribe link, every figure is
-sourced, any Tricity mention carries the footnote.
+sourced, no former employer, client, project or counterparty is named, and the CA$40M acquisition always says it was closed as strategic advisor.
 
 ## Quality gates (run each; check each exit status)
 

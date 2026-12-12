@@ -6,7 +6,7 @@ import { SITE } from '@/lib/site';
  * Emails for The Close. Table-based HTML with inline styles and a plain-text twin. Brand: paper and ink, a signal
  * rule, Archivo with Arial fallback (email clients rarely load web fonts), Source Serif for the body where supported.
  */
-export const C = { ink: '#121211', paper: '#FAF8F4', line: '#E6E1D8', stone: '#5F5B54', signal: '#FF5A1F', ember: '#B8360E' } as const;
+export const C = { ink: '#111110', paper: '#F6F1E7', line: '#DED6C6', stone: '#5A554C', signal: '#C9A35C', ember: '#7A5A24' } as const;
 const SANS = 'Archivo,Arial,Helvetica,sans-serif';
 const SERIF = "'Source Serif 4',Georgia,'Times New Roman',serif";
 
