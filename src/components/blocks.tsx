@@ -1,0 +1,168 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import type { Essay, Playbook } from '@/lib/content';
+import { pillar } from '@/lib/pillars';
+import { PROOF, TRICITY_FOOTNOTE } from '@/lib/proof';
+import { PORTRAIT, WESTRIDGE, westridgeUrl } from '@/lib/site';
+import { TrackedLink } from './TrackedLink';
+
+export const fmtDate = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+export function SectionHead({ eyebrow, title, intro, action }: { eyebrow?: string; title: ReactNode; intro?: ReactNode; action?: ReactNode }) {
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'end', gap: '1.5rem', marginBottom: 'clamp(2rem,4vw,3rem)' }}>
+      <div className="stack" style={{ maxWidth: '62ch' }}>
+        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+        <h2 className="h2">{title}</h2>
+        {intro ? <p className="lead">{intro}</p> : null}
+      </div>
+      {action}
+    </div>
+  );
+}
+
+/** The verified numbers. The Tricity figure carries its footnote marker and the footnote prints below. */
+export function ProofBar({ showFootnote = true }: { showFootnote?: boolean }) {
+  return (
+    <div>
+      <div className="proof">
+        {PROOF.map((p) => (
+          <div key={p.id}>
+            <span className="num">
+              {p.value}
+              {'footnote' in p ? (
+                <sup className="fnref">
+                  <a href="#fn-tricity" aria-label="Footnote 1">¹</a>
+                </sup>
+              ) : null}
+            </span>
+            <p>{p.label}</p>
+          </div>
+        ))}
+      </div>
+      {showFootnote ? (
+        <p className="fn" id="fn-tricity">
+          ¹ {TRICITY_FOOTNOTE}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export function Portrait({ priority = false, kind = 'colour', sizes = '(min-width: 960px) 40vw, 92vw', caption }: { priority?: boolean; kind?: 'colour' | 'bw'; sizes?: string; caption?: ReactNode }) {
+  const p = PORTRAIT[kind];
+  return (
+    <figure className="portrait-frame" style={{ margin: 0 }}>
+      <Image src={p.src} alt={PORTRAIT.alt} width={PORTRAIT.width} height={PORTRAIT.height} priority={priority} fetchPriority={priority ? 'high' : undefined} sizes={sizes} quality={78} />
+      {caption ? <figcaption className="portrait-cap">{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+export function Ventures() {
+  return (
+    <div className="grid g3">
+      <a className="card venture" href={westridgeUrl('', 'ventures')} data-testid="venture-westridge">
+        <p className="meta">Deals & business</p>
+        <h3 className="h3">Westridge Holdings</h3>
+        <p>The firm I founded. It advises owners, investors and enterprises on acquisitions, sales and real estate, and invests in real assets and private businesses.</p>
+        <span className="go arrow">Visit Westridge</span>
+      </a>
+      <Link className="card venture v-ink" href="/coaching">
+        <p className="meta">High performance</p>
+        <h3 className="h3">Alpha Training</h3>
+        <p>Soccer performance coaching since 2020: physical, technical and mental performance trained as one system. Grown entirely by referral.</p>
+        <span className="go arrow">Coaching enquiries</span>
+      </Link>
+      <Link className="card venture" href="/speaking">
+        <p className="meta">Media & speaking</p>
+        <h3 className="h3">Talks, panels, podcasts</h3>
+        <p>Building sales teams from zero, market entry, closing multi-party deals, and the standard behind high performance.</p>
+        <span className="go arrow">Book Avian</span>
+      </Link>
+    </div>
+  );
+}
+
+export function EssayList({ essays, showPillar = true }: { essays: Essay[]; showPillar?: boolean }) {
+  return (
+    <ul className="list">
+      {essays.map((e) => (
+        <li key={e.slug}>
+          <Link className="row" href={`/writing/${e.slug}`}>
+            <span className="tag">{showPillar ? pillar(e.pillar)?.name : fmtDate(e.date)}</span>
+            <span>
+              <span className="title">{e.title}</span>
+              <span className="muted serif" style={{ display: 'block', marginTop: '0.25rem' }}>{e.dek}</span>
+            </span>
+            <span className="muted small">{e.readingMinutes} min</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Book-style cover for a playbook: the lead magnet as an object. */
+export function PlaybookCover({ p, headingLevel = 3 }: { p: Playbook; headingLevel?: 2 | 3 }) {
+  const words = p.title.split(' ');
+  const last = words.pop();
+  const H = headingLevel === 2 ? 'h2' : 'h3';
+  return (
+    <Link href={`/playbooks/${p.slug}`} className="cover-wrap" data-testid={`playbook-${p.slug}`}>
+      <div className="cover" aria-hidden="true">
+        <span className="eyebrow">Free playbook</span>
+        <span className="t">
+          {words.join(' ')} <em>{last}</em>
+        </span>
+        <span className="small" style={{ fontWeight: 800 }}>AVIAN SINGH</span>
+      </div>
+      <div className="stack">
+        <p className="eyebrow">{pillar(p.pillar)?.name}</p>
+        <H className="h3">{p.title}</H>
+        <p className="muted">{p.subtitle}</p>
+      </div>
+    </Link>
+  );
+}
+
+export function Framework({ e }: { e: Pick<Essay, 'framework' | 'slug'> }) {
+  return (
+    <aside className="framework" aria-label={`Framework: ${e.framework.title}`}>
+      <p className="eyebrow">The framework</p>
+      <h2 className="h3" style={{ marginTop: '0.5rem', fontSize: '1.6rem' }}>{e.framework.title}</h2>
+      <ol>
+        {e.framework.steps.map((s) => (
+          <li key={s.title}>
+            <div>
+              <strong>{s.title}</strong>
+              <span>{s.text}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p className="small" style={{ marginTop: '1rem' }}>
+        <a className="link" href={`/writing/${e.slug}/framework.png`} download>
+          Download this framework as an image
+        </a>
+      </p>
+    </aside>
+  );
+}
+
+/** Hand-off to Westridge for anything that is a deal. Tracked as a cta_click so referrals can be counted. */
+export function WestridgeHandoff({ placement, title = 'Selling, buying or valuing a business or property?', path = WESTRIDGE.contactPath }: { placement: string; title?: string; path?: string }) {
+  return (
+    <div className="card" style={{ borderColor: 'var(--ink)', background: 'var(--chalk)' }}>
+      <p className="meta">Deals are handled by Westridge</p>
+      <h3 className="h3">{title}</h3>
+      <p>
+        Westridge Holdings is the firm I founded. Deal enquiries go to Westridge, confidentially, so they are handled under its own engagement terms and conflict rules.
+      </p>
+      <TrackedLink href={westridgeUrl(path, placement)} cta={`westridge-${placement}`} placement={placement} className="btn" external>
+        Talk to Westridge
+      </TrackedLink>
+    </div>
+  );
+}

@@ -1,0 +1,1421 @@
+[
+ {
+  "slug": "pipeline-is-not-revenue",
+  "title": "Pipeline is not revenue",
+  "dek": "A big pipeline feels like progress. Often it is a list of maybes hiding a weak quarter. Four stage rules that keep it honest.",
+  "pillar": "deals",
+  "tags": [
+   "pipeline",
+   "sales-leadership",
+   "deal-discipline"
+  ],
+  "date": "2026-12-12",
+  "featured": true,
+  "body": [
+   {
+    "type": "p",
+    "text": "I have built a $1.2 billion pipeline. As strategic advisor to Billion Group, a $1B+ real estate and investment group, I built the commercial function from nothing, and the pipeline of acquisitions and developments was one of the things it produced. So I say this with some affection for big numbers: a pipeline is not revenue, and the bigger it gets, the easier it is to forget that."
+   },
+   {
+    "type": "p",
+    "text": "A pipeline is a list of maybes. Revenue is a signed yes. Everything between the two is judgement, and judgement drifts in one direction: towards optimism. Nobody wants to be the person who deletes a nine-figure opportunity from the board."
+   },
+   {
+    "type": "rule",
+    "text": "A pipeline is a list of maybes. Revenue is a signed yes."
+   },
+   {
+    "type": "h2",
+    "text": "Why pipelines inflate"
+   },
+   {
+    "type": "p",
+    "text": "In my experience the inflation is rarely dishonest. It comes from three habits that feel reasonable one at a time."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "**Stages defined by activity, not by the buyer.** \"Sent proposal\" describes what we did. It says nothing about whether the other side has a budget, a decision-maker and a date.",
+     "**No exit criteria.** Opportunities enter easily and never leave. A deal that has not moved in three months is still sitting at its last stage, still counted.",
+     "**Value without probability.** The headline value of a deal is added up as if every deal were equally likely. A $50 million opportunity at first meeting is not worth the same as a $5 million one at signed letter of intent."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Four stage rules"
+   },
+   {
+    "type": "p",
+    "text": "These are the rules I use. They work for a sales team selling into infrastructure projects and for a team sourcing real estate acquisitions, because they describe the buyer and not the product."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**Every stage is defined by something the other side has done.** They took the meeting, they shared their numbers, they named who signs, they agreed a date. If you cannot point to their action, the deal has not reached the stage.",
+     "**Every deal has a next step with a date.** No date, no deal. \"Following up\" is not a next step.",
+     "**Every deal has an expiry.** If a deal has not moved a stage in a fixed period (I use one quarter for long cycles), it comes off the board or goes back to the start. You can always put it back.",
+     "**Report two numbers, never one.** The total value, and the weighted value: each deal multiplied by a probability tied to its stage. When the two numbers drift apart, you are carrying hope, not pipeline."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "What changes when you run it this way"
+   },
+   {
+    "type": "p",
+    "text": "The board gets smaller, at first. That is the point. A smaller, honest pipeline tells you where to spend the next week. A large, padded one tells you nothing, and it hides the quarter you are about to miss until it is too late to do anything about it."
+   },
+   {
+    "type": "p",
+    "text": "The conversations change too. A weekly pipeline review stops being a status report and becomes a decision meeting: which three deals get our best hours this week, which ones do we kill, and what would have to be true for the stuck ones to move."
+   },
+   {
+    "type": "p",
+    "text": "If you lead a team, the cultural signal matters as much as the maths. When killing a dead deal is praised rather than punished, people stop hiding bad news in the pipeline. That is worth more than any forecasting tool."
+   },
+   {
+    "type": "note",
+    "text": "My perspective, from building pipelines in real estate and selling into infrastructure. The stage rules are a framework; your probabilities should come from your own closed and lost deals. I run the weekly version of this meeting in [How to run a weekly pipeline review](/writing/how-to-run-a-weekly-pipeline-review)."
+   }
+  ],
+  "framework": {
+   "title": "Four rules for an honest pipeline",
+   "steps": [
+    {
+     "title": "Stages are buyer actions",
+     "text": "A deal reaches a stage only when the other side has done something you can point to."
+    },
+    {
+     "title": "Every deal has a dated next step",
+     "text": "No date, no deal. \"Following up\" is not a next step."
+    },
+    {
+     "title": "Every deal expires",
+     "text": "No movement in a set period and it comes off the board. You can always put it back."
+    },
+    {
+     "title": "Report total and weighted",
+     "text": "When the two numbers drift apart, you are carrying hope, not pipeline."
+    }
+   ]
+  },
+  "next": {
+   "label": "Get the playbook: The Big Deal Playbook",
+   "href": "/playbooks/the-big-deal-playbook"
+  }
+ },
+ {
+  "slug": "every-party-has-to-say-yes",
+  "title": "A deal closes when every party can say yes",
+  "dek": "Big deals rarely die on price. They die because someone at the table cannot say yes. How to map every yes before you need it.",
+  "pillar": "deals",
+  "tags": [
+   "closing",
+   "deal-discipline",
+   "negotiation"
+  ],
+  "date": "2026-12-12",
+  "body": [
+   {
+    "type": "p",
+    "text": "As strategic advisor to Billion Group I worked alongside firms such as CBRE, Brookfield and Plaza, and closed the CA$40 million Tricity Plaza acquisition with Plaza REIT. (Advised as strategic advisor to Billion Group; brokerage services were provided by Billion Realty Inc., Brokerage.) I will not share the inside of any transaction here. What I can share is the principle I took from that kind of work, because it applies to every complex deal I have seen."
+   },
+   {
+    "type": "rule",
+    "text": "A deal does not close when the buyer and seller agree. It closes when every party who can stop it has a reason to say yes."
+   },
+   {
+    "type": "p",
+    "text": "Most people prepare for the negotiation in front of them: buyer against seller, number against number. But on any deal of size, there are more people at the table than the two names on the agreement. Lenders, boards, investment committees, brokerages, lawyers, landlords, tenants, regulators, partners, and the internal champion who has to defend the deal when you are not in the room. Each of them can delay it. Several can kill it."
+   },
+   {
+    "type": "h2",
+    "text": "Map the yeses early"
+   },
+   {
+    "type": "p",
+    "text": "In my view, the single most useful hour on a complex deal is the one spent, early, writing down every party who must say yes, and what each of them needs to be able to say it. Not what they want: what they need. A lender needs coverage and a clean file. An investment committee needs a thesis it can repeat. An internal champion needs a story that makes them look good to their boss."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**List every party who can stop the deal.** Include the ones without a signature line. If you are unsure whether someone matters, they matter.",
+     "**Write each party's yes condition in one sentence.** What do they need to be true, in their terms?",
+     "**Name the evidence that satisfies it.** A report, a number, a reference, a clause, a meeting.",
+     "**Assign an owner and a date.** Someone on your side is responsible for each yes.",
+     "**Re-check it every week.** Conditions change. New parties appear late. The map is a living document."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Price is usually the last problem"
+   },
+   {
+    "type": "p",
+    "text": "When a deal stalls, the instinct is to reopen price. Sometimes that is right. More often, in my experience, the deal has stalled because one party's yes condition was never met: a document that was never delivered, a question that was never answered, a person who was never briefed. Moving the price does not fix that. It just costs you money."
+   },
+   {
+    "type": "p",
+    "text": "The discipline is simple to describe and hard to keep: before you negotiate, map. While you negotiate, track. When it stalls, find the missing yes before you touch the number."
+   },
+   {
+    "type": "h2",
+    "text": "If you are selling a business or property"
+   },
+   {
+    "type": "p",
+    "text": "The same logic applies to owners. The buyer's lender, the buyer's investment committee and your own advisors all have yes conditions. Preparing for them before you go to market is most of what good preparation is. If that is your situation, [Westridge](https://westridge-web.vercel.app/insights?utm_source=aviansingh.com&utm_medium=referral&utm_campaign=essay-every-party), the firm I founded, publishes practical guides on how a sale works."
+   },
+   {
+    "type": "note",
+    "text": "Credential footnote: Advised by Avian Singh as strategic advisor to Billion Group; brokerage services provided by Billion Realty Inc., Brokerage. This essay is my perspective and general information, not advice on any transaction."
+   }
+  ],
+  "framework": {
+   "title": "The yes map",
+   "steps": [
+    {
+     "title": "List every party who can stop it",
+     "text": "Lenders, committees, brokerages, lawyers, landlords, the internal champion. Not only the signatories."
+    },
+    {
+     "title": "Write each yes condition",
+     "text": "One sentence per party: what must be true, in their terms."
+    },
+    {
+     "title": "Name the evidence",
+     "text": "The report, number, reference or clause that satisfies it."
+    },
+    {
+     "title": "Assign an owner and a date",
+     "text": "Someone on your side owns each yes."
+    },
+    {
+     "title": "Re-check weekly",
+     "text": "When a deal stalls, find the missing yes before you touch the price."
+    }
+   ]
+  },
+  "next": {
+   "label": "Get the playbook: The Big Deal Playbook",
+   "href": "/playbooks/the-big-deal-playbook"
+  }
+ },
+ {
+  "slug": "market-entry-is-a-sales-problem-first",
+  "title": "Market entry is a sales problem before it is a marketing problem",
+  "dek": "Entering a new market, the first job is not awareness. It is a handful of buyers who will take a risk on you. How to sequence it.",
+  "pillar": "deals",
+  "tags": [
+   "market-entry",
+   "sales-leadership",
+   "hiring"
+  ],
+  "date": "2026-12-12",
+  "body": [
+   {
+    "type": "p",
+    "text": "As Director of Sales at HUCON I led the company's North American market entry. The work put us into Toronto transit and infrastructure, with clients and projects including Graham, Crosslinx Transit Solutions on the Eglinton Crosstown, and Ashbridges Bay, and over time a 13-person sales team and more than $3 billion in sales volume. Projects of that kind are large and public: the Eglinton Crosstown, for example, was contracted in 2015 as a 19-kilometre line with 25 stations and stops."
+   },
+   {
+    "type": "p",
+    "text": "I am not going to tell you how a particular contract was won. I will tell you the conclusion I hold about market entry, because it is the opposite of what many companies do first."
+   },
+   {
+    "type": "rule",
+    "text": "In a new market, your first customers buy you before they buy your product."
+   },
+   {
+    "type": "h2",
+    "text": "Why marketing-first entry stalls"
+   },
+   {
+    "type": "p",
+    "text": "The common plan for a new market is to build awareness: a local website, some events, some advertising, a launch. In consumer markets that can work. In business-to-business markets with long cycles and high stakes, in my view, it mostly produces attention without trust. The buyer's question is not \"have I heard of you?\" It is \"if I choose you and it goes wrong, what happens to me?\""
+   },
+   {
+    "type": "p",
+    "text": "Nobody answers that question with an advertisement. People answer it with a relationship, a reference and a person on the ground who is accountable."
+   },
+   {
+    "type": "h2",
+    "text": "A sequence that works"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**Pick the first ten accounts by name.** Not a segment: names. Choose the buyers whose yes would make the next ten easier.",
+     "**Put an accountable person in front of them.** Someone local, senior enough to commit, who stays through delivery.",
+     "**Reduce the buyer's risk, not your price.** Pilots, phased scope, references from other markets, clear escalation. Discounting signals that even you are unsure.",
+     "**Turn the first win into proof immediately.** With permission, the first reference is worth more than any campaign.",
+     "**Then scale the team and the marketing.** Hire behind proof, and let marketing amplify what the sales team has already made true."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The hiring trap"
+   },
+   {
+    "type": "p",
+    "text": "The temptation in a new market is to hire a full team on day one, so the market sees you are serious. I think that is backwards. A large team without proof burns cash and morale at the same time. Build the first proof with a small, senior group, then build the team. I wrote about that sequence in [Building a sales team from zero](/writing/building-a-sales-team-from-zero)."
+   },
+   {
+    "type": "note",
+    "text": "My perspective from leading a North American market entry. Project facts are from public sources listed below; no client information is shared."
+   }
+  ],
+  "framework": {
+   "title": "Market entry, in order",
+   "steps": [
+    {
+     "title": "Name the first ten accounts",
+     "text": "Names, not segments: the buyers whose yes makes the next ten easier."
+    },
+    {
+     "title": "Put an accountable person in front",
+     "text": "Local, senior enough to commit, there through delivery."
+    },
+    {
+     "title": "Reduce their risk, not your price",
+     "text": "Pilots, phased scope, references, clear escalation."
+    },
+    {
+     "title": "Turn the first win into proof",
+     "text": "With permission, the first reference beats any campaign."
+    },
+    {
+     "title": "Then scale team and marketing",
+     "text": "Hire behind proof; let marketing amplify what is already true."
+    }
+   ]
+  },
+  "sources": [
+   {
+    "title": "Contract awarded for Crosstown LRT",
+    "publisher": "Infrastructure Ontario",
+    "url": "https://infrastructureontario.ca/Contract-Awarded-for-Crosstown-LRT-Eglinton-Crosstown-LRT/",
+    "date": "2015-11-03"
+   },
+   {
+    "title": "Ashbridges Bay Treatment Plant",
+    "publisher": "City of Toronto",
+    "url": "https://www.toronto.ca/services-payments/water-environment/managing-sewage-in-toronto/wastewater-treatment-plants/ashbridges-bay-treatment-plant/",
+    "date": null
+   }
+  ],
+  "next": {
+   "label": "Get the playbook: Building a Sales Team From Zero",
+   "href": "/playbooks/building-a-sales-team-from-zero"
+  }
+ },
+ {
+  "slug": "why-im-building-westridge-in-public",
+  "title": "Why I am building Westridge in public",
+  "dek": "What I will share about building the firm I founded, what I will never share, and why the line matters more than the content.",
+  "pillar": "deals",
+  "series": "Building Westridge in public",
+  "tags": [
+   "building-in-public",
+   "founder",
+   "trust"
+  ],
+  "date": "2026-12-12",
+  "featured": true,
+  "body": [
+   {
+    "type": "p",
+    "text": "I am the Founder & CEO of Westridge Holdings, a Toronto holding company. Its advisory side works with owners, investors and enterprises on acquisitions, sales and real estate; its investing side puts capital into real assets and private businesses. I explained the structure, and how we handle the conflicts that come with doing both, in the [Founder's letter](https://westridge-web.vercel.app/insights/why-we-built-westridge?utm_source=aviansingh.com&utm_medium=referral&utm_campaign=essay-building-in-public) on the Westridge site."
+   },
+   {
+    "type": "p",
+    "text": "This site is different. It is mine, not the firm's. And one of the things I will do here is build Westridge in public: show the work of starting a firm from nothing, while it happens."
+   },
+   {
+    "type": "h2",
+    "text": "Why do it at all"
+   },
+   {
+    "type": "p",
+    "text": "Three reasons."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**It is the honest way to earn trust before there is a long record.** A new firm cannot point to decades of deals. It can show how it thinks, how it decides and what it refuses to do.",
+     "**Writing it down makes the work better.** A thesis you have to publish is a thesis you have to think through.",
+     "**Other people are building too.** Founders, operators and people early in their careers are working through the same questions. The answers are more useful in the open."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "What I will share"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "How the firm is set up and why: structure, governance, the conflict rule.",
+     "The systems: CRM, compliance, the website, the content engine, the hiring plan.",
+     "The decisions and the reasoning behind them, including the ones that turn out wrong.",
+     "What I am learning about building a team and a reputation from zero."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "What I will never share"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Any client, mandate or deal that is live, or any detail a client has not agreed in writing to make public.",
+     "Any counterparty's information.",
+     "Anything about my employer beyond my title.",
+     "My family's private life."
+    ]
+   },
+   {
+    "type": "rule",
+    "text": "Building in public means showing the work, not the client."
+   },
+   {
+    "type": "p",
+    "text": "The line matters more than the content. A founder who over-shares a deal to get attention teaches every future client that their deal could be next. In my view, the best way to show you can be trusted with confidential work is to be visibly strict about it, in public, every time."
+   },
+   {
+    "type": "h2",
+    "text": "How it will work"
+   },
+   {
+    "type": "p",
+    "text": "Founder lessons go here and into [The Close](/newsletter), my newsletter. Research, market data and anything that touches a transaction go out from Westridge, under its own compliance process. If you want to talk about selling, buying or valuing a business or property, that conversation belongs with the firm, not with this site."
+   },
+   {
+    "type": "note",
+    "text": "My perspective. Westridge is a separate company with its own terms; nothing here is an offer of advisory services or securities."
+   }
+  ],
+  "framework": {
+   "title": "The building-in-public line",
+   "steps": [
+    {
+     "title": "Share the structure",
+     "text": "How the firm is set up, governed and kept honest."
+    },
+    {
+     "title": "Share the systems",
+     "text": "CRM, compliance, content, hiring: the operating machinery."
+    },
+    {
+     "title": "Share the decisions",
+     "text": "The reasoning, including the calls that turn out wrong."
+    },
+    {
+     "title": "Never share the client",
+     "text": "No live deal, counterparty or unapproved detail, ever."
+    }
+   ]
+  },
+  "next": {
+   "label": "Read: Borrowing trust without overclaiming",
+   "href": "/writing/borrowing-trust-without-overclaiming"
+  }
+ },
+ {
+  "slug": "borrowing-trust-without-overclaiming",
+  "title": "Borrowing trust without overclaiming",
+  "dek": "A new firm has to lean on its founder's record. Five rules for doing that honestly, from footnotes to the word \"we\".",
+  "pillar": "deals",
+  "series": "Building Westridge in public",
+  "tags": [
+   "trust",
+   "founder",
+   "building-in-public"
+  ],
+  "date": "2026-12-12",
+  "body": [
+   {
+    "type": "p",
+    "text": "Every new firm has the same problem. Clients want a track record, and the firm does not have one yet. What it has is the founder's record: work done somewhere else, for someone else, often as part of a team."
+   },
+   {
+    "type": "p",
+    "text": "Using that record is legitimate. Blurring it is not. The line between the two is where a lot of new firms lose the trust they were trying to build. These are the rules I hold myself to."
+   },
+   {
+    "type": "h2",
+    "text": "Five rules"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**Say where the work was done.** My Tricity Plaza credential reads, every time, with its footnote: advised as strategic advisor to Billion Group, with brokerage services provided by Billion Realty Inc., Brokerage. It is my credential; it was not a Westridge transaction, and nobody should be left to assume it was.",
+     "**Use the capacity you actually held.** Strategic advisor is not principal. Director of Sales is not owner. The title you held is part of the fact.",
+     "**Never name a party who has not agreed to be named.** The buyer on that acquisition is not named anywhere I publish, because there is no consent to name them.",
+     "**Be careful with \"we\".** \"We closed\" implies the current firm. \"I advised on\" or \"the team I led\" is usually more accurate, and readers notice the difference.",
+     "**Show the empty shelves.** If there are no testimonials yet, there are no testimonials. An honest empty state beats a borrowed one."
+    ]
+   },
+   {
+    "type": "rule",
+    "text": "If a credential needs a footnote to be true, the footnote is part of the credential."
+   },
+   {
+    "type": "h2",
+    "text": "Why strictness is a strategy"
+   },
+   {
+    "type": "p",
+    "text": "It can feel like these rules make you look smaller. In my view they do the opposite. A careful reader, and the clients worth having are careful readers, trusts the person who footnotes more than the person who rounds up. Precision is a signal of how you will handle their confidential information, their numbers and their deal."
+   },
+   {
+    "type": "p",
+    "text": "There is also a practical point. Credentials get checked. A counterparty, a lender or a journalist who finds that a claim was stretched will discount everything else you said. A credential that survives checking keeps paying you back."
+   },
+   {
+    "type": "h2",
+    "text": "How the record grows"
+   },
+   {
+    "type": "p",
+    "text": "The founder's record is a bridge, not a destination. Each consented mandate, each client who agrees to speak, each closed transaction in the firm's own name replaces a borrowed credential with an owned one. Until then, the job is to borrow carefully and say so."
+   },
+   {
+    "type": "note",
+    "text": "Credential footnote: Advised by Avian Singh as strategic advisor to Billion Group; brokerage services provided by Billion Realty Inc., Brokerage."
+   }
+  ],
+  "framework": {
+   "title": "Borrow trust honestly",
+   "steps": [
+    {
+     "title": "Say where the work was done",
+     "text": "Name the firm and capacity. The footnote is part of the credential."
+    },
+    {
+     "title": "Use the title you held",
+     "text": "Advisor is not principal; director is not owner."
+    },
+    {
+     "title": "Name only who consented",
+     "text": "No consent, no name. Ever."
+    },
+    {
+     "title": "Be careful with \"we\"",
+     "text": "\"I advised\" or \"the team I led\" is usually the accurate phrase."
+    },
+    {
+     "title": "Show the empty shelves",
+     "text": "An honest empty state beats a borrowed testimonial."
+    }
+   ]
+  },
+  "next": {
+   "label": "See the track record, footnotes included",
+   "href": "/track-record"
+  }
+ },
+ {
+  "slug": "building-a-sales-team-from-zero",
+  "title": "Building a sales team from zero: the first ten seats",
+  "seoTitle": "Building a sales team from zero: the first ten seats",
+  "dek": "I have built a 13-person sales team and a commercial function from zero to 10+. The order you fill the seats matters more than who you hire first.",
+  "pillar": "systems",
+  "tags": [
+   "hiring",
+   "sales-leadership",
+   "team-building"
+  ],
+  "date": "2026-12-12",
+  "featured": true,
+  "body": [
+   {
+    "type": "p",
+    "text": "Twice I have built a commercial team where there was none. At HUCON, as Director of Sales, I built and led a 13-person sales team through the company's North American market entry. As strategic advisor to Billion Group, a $1B+ real estate and investment group, I built the commercial function from zero to more than ten people."
+   },
+   {
+    "type": "p",
+    "text": "Different industries, same lesson: the sequence of seats matters more than the brilliance of any single hire. Fill them in the wrong order and good people fail. Fill them in the right order and ordinary weeks start producing extraordinary results."
+   },
+   {
+    "type": "rule",
+    "text": "Hire for the bottleneck you have, not the org chart you want."
+   },
+   {
+    "type": "h2",
+    "text": "Before the first hire"
+   },
+   {
+    "type": "p",
+    "text": "The first seat is yours. Until you have sold the thing yourself, you cannot write the job, set the target or recognise a good candidate. In my view a founder or leader who hires a salesperson to \"figure out the market\" is outsourcing the one problem only they can solve. Close the first deals personally. Write down what worked."
+   },
+   {
+    "type": "h2",
+    "text": "The ten seats, in order"
+   },
+   {
+    "type": "p",
+    "text": "This is a framework, not a law. Your market will move a seat up or down. But this is the order I would default to."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**Seat 1: a closer.** Someone who can run a deal from first meeting to signature with little supervision. They prove the process is repeatable by someone other than you.",
+     "**Seat 2: a second closer.** One closer is a person. Two is a system. The second hire shows you what is the process and what was the first person's talent.",
+     "**Seat 3: deal support.** Proposals, pricing, documents, CRM hygiene. Every hour a closer spends formatting is an hour not selling.",
+     "**Seat 4: a pipeline builder.** Prospecting and qualification, so closers stop starting from cold.",
+     "**Seat 5: an account manager.** Someone who keeps won clients won, and finds the next deal inside them.",
+     "**Seats 6 and 7: closers three and four.** Now you scale the proven motion, not before.",
+     "**Seat 8: a sales operations lead.** Forecasting, territory, compensation, reporting. The system needs an owner.",
+     "**Seat 9: a team lead from inside.** Promote the closer others already go to for help.",
+     "**Seat 10: the specialist your market demands.** Technical sales, partnerships, a new region. By now the data tells you which."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "What the order protects you from"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "**Hiring a manager before there is anything to manage.** A sales manager with no team builds slides.",
+     "**Hiring prospectors before you can close.** Leads with nobody to convert them rot, and the prospector gets blamed.",
+     "**Scaling a motion nobody has proven twice.** Four closers copying one person's style is not a system."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The operating rhythm that holds it together"
+   },
+   {
+    "type": "p",
+    "text": "A team is the seats plus the rhythm. Three meetings carry most of the load: a weekly pipeline review that decides where effort goes (I described mine in [How to run a weekly pipeline review](/writing/how-to-run-a-weekly-pipeline-review)), a weekly one-to-one with every seller, and a monthly look back at won and lost deals. Everything else is optional."
+   },
+   {
+    "type": "p",
+    "text": "The full version, with job scorecards for each seat, interview questions and a first-90-days plan, is in the free playbook."
+   },
+   {
+    "type": "note",
+    "text": "My perspective from building two commercial teams from scratch. A framework to adapt, not a prescription."
+   }
+  ],
+  "framework": {
+   "title": "The first ten sales seats",
+   "steps": [
+    {
+     "title": "You close first",
+     "text": "Sell it yourself and write down what worked before you hire anyone."
+    },
+    {
+     "title": "Two closers before anyone else",
+     "text": "One closer is a person. Two is a system."
+    },
+    {
+     "title": "Then support and pipeline",
+     "text": "Deal support, then a pipeline builder, so closers only close."
+    },
+    {
+     "title": "Keep what you win",
+     "text": "An account manager protects revenue and finds the next deal."
+    },
+    {
+     "title": "Scale, then systematise",
+     "text": "More closers, then a sales-ops owner, then a lead promoted from inside."
+    }
+   ]
+  },
+  "next": {
+   "label": "Get the full playbook, free",
+   "href": "/playbooks/building-a-sales-team-from-zero"
+  }
+ },
+ {
+  "slug": "a-sales-leaders-job-is-the-system",
+  "title": "A sales leader's real job is the system, not the scoreboard",
+  "dek": "Promoted closers often try to win by closing harder. The job changed. Five things a sales leader builds that no single seller can.",
+  "pillar": "systems",
+  "tags": [
+   "sales-leadership",
+   "team-building",
+   "management"
+  ],
+  "date": "2026-12-12",
+  "body": [
+   {
+    "type": "p",
+    "text": "Most sales leaders were good sellers first. That is how they got the job. It is also the trap. Under pressure, a promoted closer does what made them successful: they jump into the deal and close it themselves. The quarter gets saved. The team learns nothing, and next quarter needs saving again."
+   },
+   {
+    "type": "rule",
+    "text": "A seller is measured by their deals. A leader is measured by the deals that close without them."
+   },
+   {
+    "type": "p",
+    "text": "Leading the 13-person team at HUCON taught me that the leverage is not in any single deal. It is in the system that every deal runs through. In my view, there are five parts of that system that only the leader can own."
+   },
+   {
+    "type": "h2",
+    "text": "Five things only the leader builds"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**A definition of a good deal.** Who you sell to, who you walk away from, and why. Without it, every seller chases everything.",
+     "**Stages everyone uses the same way.** If \"qualified\" means something different to each person, your forecast is fiction. (Four stage rules are in [Pipeline is not revenue](/writing/pipeline-is-not-revenue).)",
+     "**A coaching rhythm.** A weekly one-to-one where you review a deal together and ask questions instead of giving answers. The goal is a seller who would have reached your conclusion without you.",
+     "**Clear numbers, few of them.** Activity that predicts results, a pipeline that is weighted honestly, and the results themselves. More metrics than that become noise.",
+     "**A culture where bad news travels fast.** The deal that is slipping should reach you on Monday, not on the last day of the quarter. That only happens if the messenger is thanked."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "When you should still step in"
+   },
+   {
+    "type": "p",
+    "text": "Not stepping in is not the same as never stepping in. A leader belongs in the room for the deals where seniority itself is the signal: the largest accounts, the hardest escalations, the first deal in a new market. The test I use is simple. If my presence teaches the seller something they could not have learned another way, I go. If I am only going because it is faster, I stay out and coach."
+   },
+   {
+    "type": "h2",
+    "text": "The shift in a sentence"
+   },
+   {
+    "type": "p",
+    "text": "You stop being the best player and start being the person who designs the game. It is less visible and, at first, less satisfying. It is also the only version of the job that scales."
+   },
+   {
+    "type": "note",
+    "text": "My perspective from building and leading sales teams. Systems and how-to: more in the [playbooks](/playbooks)."
+   }
+  ],
+  "framework": {
+   "title": "What only the sales leader builds",
+   "steps": [
+    {
+     "title": "A definition of a good deal",
+     "text": "Who you sell to, who you walk away from, and why."
+    },
+    {
+     "title": "Shared stages",
+     "text": "One meaning per stage, or the forecast is fiction."
+    },
+    {
+     "title": "A coaching rhythm",
+     "text": "Weekly deal reviews by questions, not answers."
+    },
+    {
+     "title": "Few, clear numbers",
+     "text": "Predictive activity, weighted pipeline, results."
+    },
+    {
+     "title": "Fast bad news",
+     "text": "Thank the messenger, and Monday beats quarter-end."
+    }
+   ]
+  },
+  "next": {
+   "label": "Get the playbook: Building a Sales Team From Zero",
+   "href": "/playbooks/building-a-sales-team-from-zero"
+  }
+ },
+ {
+  "slug": "key-accounts-are-won-in-the-quiet-months",
+  "title": "Key accounts are won in the quiet months",
+  "dek": "Big clients are not kept at renewal time. They are kept in the months when nothing is happening. A rhythm for the quiet months.",
+  "pillar": "systems",
+  "tags": [
+   "key-accounts",
+   "relationships",
+   "sales-leadership"
+  ],
+  "date": "2026-12-12",
+  "body": [
+   {
+    "type": "p",
+    "text": "My first serious accounts were banks. At G+D (Giesecke+Devrient), where I became the youngest Senior Account Executive in the role, I managed TD, PC Financial and American Express, and signed and onboarded new bank clients. Institutions like that do not reward charm. They reward reliability, over years."
+   },
+   {
+    "type": "p",
+    "text": "What I took from that period is a principle I still use: key accounts are not won at the renewal meeting. They are won, or quietly lost, in the months when nothing is happening."
+   },
+   {
+    "type": "rule",
+    "text": "If the only time a client hears from you is when you need something, you are a vendor, not a partner."
+   },
+   {
+    "type": "h2",
+    "text": "Why the quiet months decide it"
+   },
+   {
+    "type": "p",
+    "text": "By the time a renewal or a new project is on the table, the client has already formed a view. It was formed by small things: whether problems were raised early or discovered late, whether the account team knew what the client was being measured on this year, whether anyone called when there was nothing to sell. In my experience, the renewal meeting mostly confirms a decision made earlier."
+   },
+   {
+    "type": "h2",
+    "text": "A quiet-month rhythm"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**Know their scorecard.** Find out what your main contact is measured on this year. Your job is to help them hit it.",
+     "**Map more than one relationship.** Contacts move. An account held through one person is one resignation away from gone.",
+     "**Bring something without asking for anything.** An insight, an introduction, an early warning. One a quarter is enough.",
+     "**Raise problems before they find them.** The fastest way to lose trust is to let a client discover your mistake.",
+     "**Review the account like a deal.** Once a quarter: health, risks, opportunities, and the next step with a date."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Onboarding is where it starts"
+   },
+   {
+    "type": "p",
+    "text": "Signing a new institutional client is half the job. Onboarding them, the unglamorous work of getting the first delivery right, is where the relationship is set. A client who has a smooth first ninety days gives you the benefit of the doubt for years. A client whose first ninety days were chaotic watches you for mistakes from then on."
+   },
+   {
+    "type": "note",
+    "text": "My perspective, drawn from my years managing bank accounts at G+D. General principles, no client information."
+   }
+  ],
+  "framework": {
+   "title": "The quiet-month rhythm",
+   "steps": [
+    {
+     "title": "Know their scorecard",
+     "text": "What is your contact measured on this year? Help them hit it."
+    },
+    {
+     "title": "Map more than one relationship",
+     "text": "An account held through one person is one resignation from gone."
+    },
+    {
+     "title": "Give without asking",
+     "text": "An insight, introduction or early warning, once a quarter."
+    },
+    {
+     "title": "Raise problems first",
+     "text": "Never let a client discover your mistake."
+    },
+    {
+     "title": "Review it like a deal",
+     "text": "Quarterly: health, risks, opportunities, dated next step."
+    }
+   ]
+  },
+  "next": {
+   "label": "Read: Being the youngest in the room",
+   "href": "/writing/being-the-youngest-in-the-room"
+  }
+ },
+ {
+  "slug": "how-to-run-a-weekly-pipeline-review",
+  "title": "How to run a weekly pipeline review that changes what happens",
+  "seoTitle": "How to run a weekly pipeline review",
+  "dek": "Most pipeline meetings are status reports. A good one is a decision meeting. A 45-minute agenda you can use on Monday.",
+  "pillar": "systems",
+  "tags": [
+   "pipeline",
+   "management",
+   "deal-discipline"
+  ],
+  "date": "2026-12-12",
+  "body": [
+   {
+    "type": "p",
+    "text": "Every sales team has a pipeline meeting. Most of them are a round of status updates: each person reads their deals aloud, the leader nods, everyone goes back to work. Nothing has changed except that an hour is gone."
+   },
+   {
+    "type": "rule",
+    "text": "A pipeline review that does not change what someone does this week was a status report."
+   },
+   {
+    "type": "p",
+    "text": "This is the format I would use with any team, whether it is selling into projects or sourcing acquisitions. It takes 45 minutes and produces decisions, not updates."
+   },
+   {
+    "type": "h2",
+    "text": "Before the meeting (10 minutes, each seller)"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Update every deal: stage (defined by the buyer's last action), value, next step and its date.",
+     "Flag any deal that has not moved in the agreed period.",
+     "Pick the one deal where you most need help."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The 45-minute agenda"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**Numbers (5 minutes).** Total and weighted pipeline against target, and the gap. One person presents; nobody reads deals aloud.",
+     "**Movement (10 minutes).** What advanced, what closed, what was lost and why. Losses get the most attention: they are the cheapest lessons you will get.",
+     "**Stuck deals (10 minutes).** Every flagged deal gets one of three decisions: a specific action this week, back to an earlier stage, or off the board.",
+     "**Help (15 minutes).** Each seller's one deal. The team asks questions; the leader speaks last. The aim is the next action, not a lecture.",
+     "**Commitments (5 minutes).** Each person states their two or three most important actions for the week. Those are what you review next Monday."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Rules that keep it honest"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "**Same day, same time, every week.** The rhythm is the point.",
+     "**The CRM is the agenda.** If it is not in the system, it is not discussed. This is how the system stays current.",
+     "**Killing a deal is praised.** A shorter, truer pipeline is a better pipeline.",
+     "**Last week's commitments come first.** Accountability is a habit, not a speech."
+    ]
+   },
+   {
+    "type": "note",
+    "text": "A framework I use and recommend; adapt the timings to the size of your team. The stage rules behind it are in [Pipeline is not revenue](/writing/pipeline-is-not-revenue)."
+   }
+  ],
+  "framework": {
+   "title": "The 45-minute pipeline review",
+   "steps": [
+    {
+     "title": "Numbers, 5 min",
+     "text": "Total and weighted against target. Nobody reads deals aloud."
+    },
+    {
+     "title": "Movement, 10 min",
+     "text": "Advanced, closed, lost and why. Losses get the most time."
+    },
+    {
+     "title": "Stuck deals, 10 min",
+     "text": "Act this week, move back a stage, or kill it."
+    },
+    {
+     "title": "Help, 15 min",
+     "text": "One deal per seller. Questions first; the leader speaks last."
+    },
+    {
+     "title": "Commitments, 5 min",
+     "text": "Two or three actions each, reviewed next Monday."
+    }
+   ]
+  },
+  "next": {
+   "label": "Get the playbook: Building a Sales Team From Zero",
+   "href": "/playbooks/building-a-sales-team-from-zero"
+  }
+ },
+ {
+  "slug": "the-day-one-operating-system-for-a-new-firm",
+  "title": "The day-one operating system for a new firm",
+  "dek": "Before the first client, a firm needs five systems running. What I set up first for Westridge, and why.",
+  "pillar": "systems",
+  "series": "Building Westridge in public",
+  "tags": [
+   "building-in-public",
+   "founder",
+   "operations"
+  ],
+  "date": "2026-12-12",
+  "body": [
+   {
+    "type": "p",
+    "text": "When I started Westridge, the temptation was to start with the exciting part: the deals. I chose to build the operating system first. A firm that wins a client before it can handle one properly is borrowing against its reputation."
+   },
+   {
+    "type": "p",
+    "text": "These are the five systems I think every new professional-services firm needs on day one, and what each looked like for Westridge. None of them is expensive. All of them are easier to build before the first client than after."
+   },
+   {
+    "type": "h2",
+    "text": "The five systems"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**A CRM that every enquiry flows into.** Every form, email and introduction lands in one place with its source, its intent and the consent the person gave. For Westridge that is Attio, with a follow-up task created for every lead so nothing waits on memory.",
+     "**A compliance register.** A written list of every rule that applies to the business and every open question for counsel, with an owner and a status. Westridge's register lists each item and whether a lawyer has reviewed it. Writing the questions down is how you find out which ones you were avoiding.",
+     "**Consent-first email.** In Canada, commercial email is governed by CASL. Westridge's newsletter uses double opt-in: one confirmation email, nothing more until the person clicks. Every message identifies the sender and carries a one-click unsubscribe. The same standard runs this site's newsletter, [The Close](/newsletter).",
+     "**A public home that tells the truth.** A website with real copy, no stand-in text, honest empty states where there is nothing yet, and footnotes on every borrowed credential. Westridge's build refuses to publish if it finds a placeholder.",
+     "**A content engine.** A steady rhythm of research and writing, so the firm earns attention by being useful. It also forces clear thinking: you cannot publish a view you have not worked out."
+    ]
+   },
+   {
+    "type": "rule",
+    "text": "Build the systems before the clients. Retrofitting trust is expensive."
+   },
+   {
+    "type": "h2",
+    "text": "What I would tell another founder"
+   },
+   {
+    "type": "p",
+    "text": "Start smaller than you think, but start all five. A spreadsheet CRM, a one-page compliance list and a simple site with honest copy beat a beautiful brand with nothing behind it. The systems will grow with the firm; the habits they create are the real asset."
+   },
+   {
+    "type": "note",
+    "text": "Part of the series Building Westridge in public. I share systems and decisions, never clients. CASL is a legal regime: take your own legal advice on how it applies to you."
+   }
+  ],
+  "framework": {
+   "title": "Day-one operating system",
+   "steps": [
+    {
+     "title": "One CRM for every enquiry",
+     "text": "Source, intent and consent on every lead, with a follow-up task."
+    },
+    {
+     "title": "A compliance register",
+     "text": "Every rule and open question, with an owner and a status."
+    },
+    {
+     "title": "Consent-first email",
+     "text": "Double opt-in, sender identification, one-click unsubscribe."
+    },
+    {
+     "title": "An honest public home",
+     "text": "Real copy, empty states, footnotes, no placeholders."
+    },
+    {
+     "title": "A content engine",
+     "text": "A steady rhythm of useful work, published."
+    }
+   ]
+  },
+  "next": {
+   "label": "Read: Why I am building Westridge in public",
+   "href": "/writing/why-im-building-westridge-in-public"
+  }
+ },
+ {
+  "slug": "being-the-youngest-in-the-room",
+  "title": "Being the youngest in the room",
+  "dek": "I became the youngest Senior Account Executive in the role at G+D. What earns you a seat early, and what keeps it.",
+  "pillar": "systems",
+  "tags": [
+   "career",
+   "key-accounts",
+   "discipline"
+  ],
+  "date": "2026-12-12",
+  "body": [
+   {
+    "type": "p",
+    "text": "At G+D (Giesecke+Devrient) I became the youngest Senior Account Executive in the role, managing accounts including TD, PC Financial and American Express. If you are early in your career and want to move faster, I do not think there is a trick. I think there are a few habits that make a senior person comfortable putting you in front of a client earlier than your age suggests."
+   },
+   {
+    "type": "rule",
+    "text": "Nobody promotes potential. They promote the person they already trust with the work."
+   },
+   {
+    "type": "h2",
+    "text": "What earns the seat"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**Do the homework nobody checks.** Know the client's business, their numbers and their year better than anyone expects you to. Preparation is the one advantage that has nothing to do with age.",
+     "**Close loops without being chased.** Every promised email sent, every action from a meeting done, every deadline met or renegotiated early. Reliability is the fastest trust signal there is.",
+     "**Ask for the harder account.** Volunteer for the problem nobody wants. It is how you get seen doing work above your level.",
+     "**Write things down.** A crisp summary after a meeting makes you useful to the most senior person in the room."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "What keeps it"
+   },
+   {
+    "type": "p",
+    "text": "Being young in a senior seat comes with a quiet test: people are waiting to see whether you overreach. In my view, the way through is to be the most precise person in the room, not the loudest. Say \"I don't know, I will find out by Thursday\" and then find out by Thursday. Do not guess at numbers. Do not claim credit that was shared."
+   },
+   {
+    "type": "p",
+    "text": "The other half is humility about what you have not seen yet. Senior colleagues have watched cycles you have only read about. Ask them. Most people are generous with what they know when they see you will use it."
+   },
+   {
+    "type": "h2",
+    "text": "If you are early in your career"
+   },
+   {
+    "type": "p",
+    "text": "Pick a field where results are visible and measured. Sales is one: the number is the number. Then out-prepare, out-follow-through and out-learn everyone around you. Speed comes from trust, and trust comes from a long run of small promises kept."
+   },
+   {
+    "type": "note",
+    "text": "My perspective. More on performance habits in the [High performance](/topics/performance) pillar."
+   }
+  ],
+  "framework": {
+   "title": "Earning a senior seat early",
+   "steps": [
+    {
+     "title": "Out-prepare everyone",
+     "text": "Know the client's business and year better than expected."
+    },
+    {
+     "title": "Close every loop",
+     "text": "Every promise kept or renegotiated early, unprompted."
+    },
+    {
+     "title": "Ask for the harder account",
+     "text": "Be seen doing work above your level."
+    },
+    {
+     "title": "Be precise, not loud",
+     "text": "\"I will find out by Thursday\", then do."
+    }
+   ]
+  },
+  "next": {
+   "label": "Read: Discipline is a system, not a mood",
+   "href": "/writing/discipline-is-a-system-not-a-mood"
+  }
+ },
+ {
+  "slug": "discipline-is-a-system-not-a-mood",
+  "title": "Discipline is a system, not a mood",
+  "dek": "Motivation is weather. Discipline is architecture. Five design rules for doing the work on the days you do not feel like it.",
+  "pillar": "performance",
+  "tags": [
+   "discipline",
+   "habits",
+   "training"
+  ],
+  "date": "2026-12-12",
+  "featured": true,
+  "body": [
+   {
+    "type": "p",
+    "text": "I have coached young athletes through Alpha Training since 2020. The thing I watch most closely is not talent. It is what happens on the days they do not feel like it. Everyone trains well when they are motivated. The athletes who progress are the ones whose training does not depend on it."
+   },
+   {
+    "type": "p",
+    "text": "The same is true of adults, of sales teams and of founders. In my view, people who rely on motivation are relying on the weather. Discipline is not a stronger mood. It is a set of decisions made in advance, so that the bad day still goes the right way."
+   },
+   {
+    "type": "rule",
+    "text": "Decide once, in advance. Do not renegotiate with yourself at 6 a.m."
+   },
+   {
+    "type": "h2",
+    "text": "Five design rules"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**Make the minimum tiny and non-negotiable.** A floor you can hit on your worst day: ten minutes of training, one page written, one call made. The floor keeps the streak; good days take care of themselves.",
+     "**Fix the time, not the intention.** \"I will train this week\" is a wish. \"Monday, Wednesday, Friday, 6:15\" is a plan. Put it in the calendar like a client meeting.",
+     "**Remove the decision.** Kit packed the night before, the first task of the day chosen the evening before. Every decision you remove is a decision you cannot lose.",
+     "**Track the behaviour, not the outcome.** You control whether you showed up. You do not control the result this week. Measure the thing you control.",
+     "**Never miss twice.** Missing once is life. Missing twice is the start of a new habit. The rule after a miss is simply to do the next one."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Where excuses come from"
+   },
+   {
+    "type": "p",
+    "text": "I have little patience for excuses, my own included. But I have learned that most excuses are not character flaws; they are design flaws. The session was at a time that kept clashing. The goal was too big to start. The plan relied on remembering. Fix the design and the excuse disappears."
+   },
+   {
+    "type": "p",
+    "text": "That is also how I think about teams. If a team keeps missing the same commitment, I look at the system before I look at the people: the timing, the tooling, the clarity of the ask. People rise to a well-designed standard far more often than they rise to a speech."
+   },
+   {
+    "type": "note",
+    "text": "My perspective as a coach and operator. Not medical or psychological advice."
+   }
+  ],
+  "framework": {
+   "title": "Discipline by design",
+   "steps": [
+    {
+     "title": "A tiny, fixed floor",
+     "text": "A minimum you can hit on your worst day, every day."
+    },
+    {
+     "title": "Fix the time",
+     "text": "In the calendar like a client meeting, not as an intention."
+    },
+    {
+     "title": "Remove the decision",
+     "text": "Prepared the night before. Nothing to renegotiate."
+    },
+    {
+     "title": "Track behaviour",
+     "text": "Measure showing up, which you control."
+    },
+    {
+     "title": "Never miss twice",
+     "text": "After a miss, the only rule is the next one."
+    }
+   ]
+  },
+  "next": {
+   "label": "Get the playbook: The Operator's Performance Baseline",
+   "href": "/playbooks/the-operators-performance-baseline"
+  }
+ },
+ {
+  "slug": "what-coaching-young-athletes-teaches-about-coaching-adults",
+  "title": "What coaching young athletes teaches about coaching adults",
+  "dek": "Since 2020 I have coached athletes from age 8 to advanced competitive levels. The same four principles work on a sales floor.",
+  "pillar": "performance",
+  "tags": [
+   "coaching",
+   "management",
+   "team-building"
+  ],
+  "date": "2026-12-12",
+  "body": [
+   {
+    "type": "p",
+    "text": "I founded Alpha Training in 2020 in the Greater Toronto Area. It has grown entirely by referral, coaching athletes from age 8 through advanced competitive levels, some of whom have progressed into Canadian youth national-team environments, Toronto FC and professional academy pathways, and U.S. university athletics. I do not take credit for their talent or their work. I do take seriously what coaching them has taught me, because it has made me a better leader of adults."
+   },
+   {
+    "type": "h2",
+    "text": "Four principles that transfer"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**Find what is actually limiting progress.** At Alpha Training I train physical, technical and mental performance together, because the limit is rarely where it first appears. A player who looks slow may be reading the game late. A seller who looks like they cannot close may be qualifying badly upstream. Diagnose before you prescribe.",
+     "**Coach the person in front of you.** An 8-year-old and a player on an academy pathway need different things, even in the same drill. Adults are no different: the same feedback lands as encouragement for one person and as criticism for another. Adjust the cue, keep the standard.",
+     "**Adjust in real time.** In a session I am watching constantly and changing the exercise, the progression or the intensity as I see what is happening. A one-to-one with a seller should work the same way: less script, more watching.",
+     "**Build the response to mistakes.** Young athletes make mistakes constantly; the ones who progress learn to respond constructively and go again. A team that is afraid of mistakes hides them. A team that is coached through them improves."
+    ]
+   },
+   {
+    "type": "rule",
+    "text": "Keep the standard high and the cue personal."
+   },
+   {
+    "type": "h2",
+    "text": "Parents, clients and stakeholders"
+   },
+   {
+    "type": "p",
+    "text": "Coaching young athletes also means working with parents: setting clear development priorities and reporting progress honestly. That is stakeholder management, and it is the same skill as keeping a client or a board informed. Say what you are working on, why, and how you will know it is working. Then report against it."
+   },
+   {
+    "type": "p",
+    "text": "If you lead a team, try one thing this week: before your next piece of feedback, ask yourself what is actually limiting this person's progress. The answer is often one layer below where you were about to aim."
+   },
+   {
+    "type": "note",
+    "text": "My perspective. No athlete is named or described. Coaching enquiries for Alpha Training: [coaching](/coaching)."
+   }
+  ],
+  "framework": {
+   "title": "Coaching principles that transfer",
+   "steps": [
+    {
+     "title": "Find the real limiter",
+     "text": "Physical, technical or mental: diagnose before you prescribe."
+    },
+    {
+     "title": "Coach the person in front of you",
+     "text": "Adjust the cue to the person; keep the standard."
+    },
+    {
+     "title": "Adjust in real time",
+     "text": "Watch and change the drill, not the script."
+    },
+    {
+     "title": "Build the response to mistakes",
+     "text": "Teams coached through mistakes improve; afraid teams hide them."
+    }
+   ]
+  },
+  "next": {
+   "label": "Coaching with Alpha Training",
+   "href": "/coaching"
+  }
+ },
+ {
+  "slug": "the-minimum-effective-week",
+  "title": "The minimum effective week for people with full calendars",
+  "dek": "Canada's 24-hour movement guidelines fit in a busy week. How I would structure training, sleep and sitting around a demanding job.",
+  "pillar": "performance",
+  "tags": [
+   "training",
+   "habits",
+   "discipline"
+  ],
+  "date": "2026-12-12",
+  "body": [
+   {
+    "type": "p",
+    "text": "Most people with demanding jobs do not need a better programme. They need a week they will actually repeat. The good news is that the public guidance is more achievable than people assume."
+   },
+   {
+    "type": "p",
+    "text": "The Canadian 24-Hour Movement Guidelines for adults aged 18 to 64, published by the Canadian Society for Exercise Physiology, recommend accumulating at least 150 minutes of moderate-to-vigorous aerobic activity per week, muscle-strengthening activities using major muscle groups at least twice a week, and several hours of light physical activity, including standing. They recommend 7 to 9 hours of good-quality sleep on a regular basis, with consistent bed and wake-up times, limiting sedentary time to 8 hours or less, and no more than 3 hours of recreational screen time."
+   },
+   {
+    "type": "rule",
+    "text": "The best week is the one you repeat for a year."
+   },
+   {
+    "type": "h2",
+    "text": "A week that fits"
+   },
+   {
+    "type": "p",
+    "text": "Here is how I would turn those guidelines into a calendar for someone working long days. It is a template, not a prescription."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "**Two strength sessions, 40 minutes each.** Major muscle groups: a push, a pull, a squat or lunge, a hinge, a carry. Fixed days, fixed times.",
+     "**Three cardio blocks, 30 to 40 minutes each.** Brisk walking, cycling, running or a sport. Three blocks of 50 minutes clears 150; so do five of 30. Choose what you will keep.",
+     "**Walk the calls.** Phone calls that do not need a screen become walking time. This is how the \"several hours of light activity\" happens without a separate slot.",
+     "**Break up the sitting.** A short walk or stand every hour, timed to the end of meetings.",
+     "**Protect sleep like a meeting.** A fixed wake time every day, including weekends, and a bedtime set backwards from it to allow 7 to 9 hours."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "What I would not do"
+   },
+   {
+    "type": "p",
+    "text": "I would not start with six days a week. Ambitious plans fail in week three, and the failure teaches you that you are \"not a training person\". Start with the floor, make it automatic, then add. More on that in [Discipline is a system, not a mood](/writing/discipline-is-a-system-not-a-mood)."
+   },
+   {
+    "type": "note",
+    "text": "General information from public guidelines, not medical advice. If you have a health condition, are returning after injury, or are unsure, speak to a physician or qualified professional before changing your activity. Guideline wording is quoted from the sources below."
+   }
+  ],
+  "framework": {
+   "title": "The minimum effective week",
+   "steps": [
+    {
+     "title": "Strength twice",
+     "text": "Major muscle groups, two fixed sessions a week."
+    },
+    {
+     "title": "150 minutes of cardio",
+     "text": "Moderate to vigorous, in whatever blocks you will keep."
+    },
+    {
+     "title": "Walk the calls",
+     "text": "Turn screen-free calls into light activity."
+    },
+    {
+     "title": "Break up sitting",
+     "text": "Aim for 8 hours or less sedentary; move every hour."
+    },
+    {
+     "title": "Sleep 7 to 9 hours",
+     "text": "Same wake time every day; set bedtime backwards."
+    }
+   ]
+  },
+  "sources": [
+   {
+    "title": "Canadian 24-Hour Movement Guidelines for Adults aged 18–64 years",
+    "publisher": "Canadian Society for Exercise Physiology (CSEP)",
+    "url": "https://csepguidelines.ca/",
+    "date": null
+   },
+   {
+    "title": "24-Hour Movement Guidelines for Adults 18–64 (summary sheet)",
+    "publisher": "CSEP, via Government of Newfoundland and Labrador",
+    "url": "https://www.gov.nl.ca/tcar/files/24HMovementGuidelinesAdults.pdf",
+    "date": null
+   }
+  ],
+  "next": {
+   "label": "Get the playbook: The Operator's Performance Baseline",
+   "href": "/playbooks/the-operators-performance-baseline"
+  }
+ },
+ {
+  "slug": "what-i-will-not-tolerate",
+  "title": "What I will not tolerate, and what it says about how I work",
+  "dek": "You learn more about someone from what makes them angry than from what they say they value. Here is my list.",
+  "pillar": "life",
+  "tags": [
+   "values",
+   "discipline",
+   "trust"
+  ],
+  "date": "2026-12-12",
+  "body": [
+   {
+    "type": "p",
+    "text": "Values pages are usually a list of nice words. I would rather tell you what gets under my skin, because it is a more honest guide to how I work and what working with me is like."
+   },
+   {
+    "type": "h2",
+    "text": "The list"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "**Excuses and a lack of effort.** Not failure: failure is part of doing anything worth doing. Not trying is the problem.",
+     "**Wasted time and carelessness.** Mine and other people's. Time is the one thing nobody gets back.",
+     "**Changing the story.** Telling me one thing would happen and then, when it does, pretending you said something else. Or twisting what was said in a conversation after the fact.",
+     "**Rudeness to people who cannot stand up for themselves.** Kids, the elderly, anyone with less power in the room. How someone treats them is who they are.",
+     "**Being told I cannot do something.** I take it as a starting point."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "What that turns into at work"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "**I would rather hear bad news early than good news late.** The story does not change later.",
+     "**I write things down.** Notes after meetings, terms in writing, so nobody has to remember what was said.",
+     "**I set a high standard and coach to it.** Effort is the price of admission; I will help with everything else.",
+     "**I am direct, and I am on your side.** The two are not in conflict."
+    ]
+   },
+   {
+    "type": "rule",
+    "text": "Say what will happen. Then make it happen. If it changes, say so first."
+   },
+   {
+    "type": "h2",
+    "text": "And the rest of life"
+   },
+   {
+    "type": "p",
+    "text": "Family comes first, and I keep them out of the content on purpose. Outside work you will find me training, around the game I have played and coached for years, and paying more attention than is reasonable to well-made clothes and good design. Those show up here occasionally, in the [Life & interests](/topics/life) pillar."
+   },
+   {
+    "type": "note",
+    "text": "My perspective, in my own words."
+   }
+  ],
+  "framework": {
+   "title": "How I work",
+   "steps": [
+    {
+     "title": "Bad news early",
+     "text": "The story never changes later."
+    },
+    {
+     "title": "Write it down",
+     "text": "Notes and terms in writing, so nobody relies on memory."
+    },
+    {
+     "title": "High standard, coached",
+     "text": "Effort is the price of admission; help with the rest."
+    },
+    {
+     "title": "Direct and on your side",
+     "text": "The two are not in conflict."
+    }
+   ]
+  },
+  "next": {
+   "label": "More about Avian",
+   "href": "/about"
+  }
+ }
+]
