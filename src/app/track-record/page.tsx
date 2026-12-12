@@ -3,6 +3,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ProofBar, WestridgeHandoff } from '@/components/blocks';
 import { CAREER, TRICITY_FOOTNOTE } from '@/lib/proof';
 import { pageMeta } from '@/lib/seo';
+import { Testimonials } from '@/components/Testimonials';
 
 export const metadata = pageMeta({
   title: 'Track record: deals, teams and numbers',
@@ -78,7 +79,7 @@ export default function TrackRecord() {
             <p className="eyebrow">Testimonials</p>
             <h2 className="h2">In their words</h2>
           </div>
-          <p className="muted">Testimonials appear here only with the person’s written consent. None are published yet.</p>
+          <Testimonials fallback="Testimonials appear here only with the person’s written consent. None are published yet." />
         </div>
       </section>
       <section className="section-tight">

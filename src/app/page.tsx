@@ -6,6 +6,7 @@ import { TrackedLink } from '@/components/TrackedLink';
 import { essaysByPillar, getEssays, getPlaybooks } from '@/lib/content';
 import { PILLARS } from '@/lib/pillars';
 import { pageMeta } from '@/lib/seo';
+import { TestimonialBand } from '@/components/Testimonials';
 import { PORTRAIT, SITE } from '@/lib/site';
 
 export const metadata = pageMeta({ title: `Avian Singh: ${SITE.promise}`, description: SITE.description, path: '/' });
@@ -63,6 +64,8 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Testimonial slot: renders only consented records from content/proof.json. */}
+      <TestimonialBand />
       <section className="section" aria-labelledby="why-title">
         <div className="wrap split">
           <div className="stack">

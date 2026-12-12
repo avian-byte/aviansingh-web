@@ -6,6 +6,7 @@ import { LeadForm } from '@/components/forms/LeadForm';
 import { BIOS, FORMATS, TOPICS } from '@/lib/bios';
 import { getProof } from '@/lib/content';
 import { pageMeta } from '@/lib/seo';
+import { TestimonialBand } from '@/components/Testimonials';
 
 export const metadata = pageMeta({
   title: 'Speaking: book Avian Singh for talks, panels and podcasts',
@@ -89,6 +90,8 @@ export default function Speaking() {
           )}
         </div>
       </section>
+      {/* Testimonial slot: renders only consented records from content/proof.json. */}
+      <TestimonialBand context="media" />
       <section className="section chalk" id="kit">
         <div className="wrap">
           <SectionHead eyebrow="Media kit" title="Bios and headshots" intro="Use any of these as written. Please keep the footnote with the long bio." />

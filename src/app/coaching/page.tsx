@@ -4,6 +4,7 @@ import { SectionHead } from '@/components/blocks';
 import { LeadForm } from '@/components/forms/LeadForm';
 import { ALPHA } from '@/lib/proof';
 import { pageMeta } from '@/lib/seo';
+import { TestimonialBand } from '@/components/Testimonials';
 
 export const metadata = pageMeta({
   title: 'Coaching: Alpha Training soccer performance',
@@ -55,6 +56,8 @@ export default function Coaching() {
           </div>
         </div>
       </section>
+      {/* Testimonial slot: renders only consented records from content/proof.json. */}
+      <TestimonialBand context="performance" />
       <section className="section chalk" id="enquire">
         <div className="wrap split">
           <div className="stack-lg">
