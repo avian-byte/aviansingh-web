@@ -36,7 +36,7 @@ test('home: one-page card with numbers only, giving back, who I am, contact; no 
   await expect(page.locator('h1')).toContainText('Avian Singh');
   await expect(page.locator('img[alt^="Avian Singh"]').first()).toBeVisible();
   await expect(page.locator('#fn-acquisition')).toContainText('not a Westridge transaction');
-  await expect(page.locator('body')).not.toContainText(/HUCON|Billion|Tricity|Crosslinx|Eglinton|Ashbridges|Hot Foot|G\+D|Giesecke|Graham|CBRE|Brookfield/);
+  await expect(page.locator('body')).not.toContainText(/HUCON|Billion|Tricity|Crosslinx|Eglinton|Ashbridges|Hot Foot|G\+D|Giesecke|(?<!Benjamin )Graham|CBRE|Brookfield/);
   for (const n of ['100+', '$3B+', '$1.2B', 'CA$40M', '13', '0 → 10+']) await expect(page.locator('#numbers .num', { hasText: n }).first()).toBeVisible();
   for (const id of ['numbers', 'giving-back', 'who', 'contact']) await expect(page.locator(`#${id}`)).toHaveCount(1);
   await expect(page.getByTestId('contact-deals')).toHaveAttribute('href', /westridge.*utm_source=aviansingh\.com.*#contact$/);

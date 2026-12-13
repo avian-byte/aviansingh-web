@@ -64,6 +64,7 @@ export const READING: Book[] = [
   { category: 'Business & operating', title: 'Shoe Dog', author: 'Phil Knight', why: 'The founding of Nike: years of near-bankruptcy, borrowed money and stubborn belief before it looked inevitable.' },
 
   { category: 'Money & investing', title: 'The Most Important Thing', author: 'Howard Marks', why: 'Second-level thinking wins: know what the price already assumes, respect risk and cycles, and avoid the losers.' },
+  { category: 'Money & investing', title: 'The Intelligent Investor', author: 'Benjamin Graham', why: 'Price is what you pay, value is what you get: insist on a margin of safety and let Mr. Market serve you, not lead you.' },
   { category: 'Money & investing', title: 'The Psychology of Money', author: 'Morgan Housel', why: 'Wealth is mostly behaviour: avoid ruin, give compounding time, and know what enough is.' },
   { category: 'Money & investing', title: 'The Outsiders', author: 'William N. Thorndike Jr.', why: 'The best CEOs were capital allocators first: buybacks, disciplined acquisitions and lean headquarters.' },
   { category: 'Money & investing', title: 'Poor Charlie’s Almanack', author: 'Charlie Munger', why: 'Build a latticework of mental models, invert every problem, and avoid stupidity before chasing brilliance.' },

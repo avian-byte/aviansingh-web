@@ -75,7 +75,7 @@ describe('guardrails (brief, 2026-12-12)', () => {
   });
   it('never names former employers, clients, projects or counterparties (Avian, 2026-12-12)', () => {
     const everything = text + JSON.stringify([TOPICS, SITE.description, ADVISORY, READING]);
-    expect(everything).not.toMatch(/HUCON|Billion|Tricity|Plaza REIT|Crosslinx|Eglinton|Ashbridges|\bGraham\b|CBRE|Brookfield/);
+    expect(everything).not.toMatch(/HUCON|Billion|Tricity|Plaza REIT|Crosslinx|Eglinton|Ashbridges|(?<!Benjamin )\bGraham\b|CBRE|Brookfield/);
   });
   it('the CA$40M acquisition always carries its capacity note and is never a Westridge credential', () => {
     for (const x of [...getEssays(), ...getPlaybooks()]) {
