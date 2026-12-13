@@ -71,38 +71,56 @@ export function Photo({ src, width, height, alt, caption, sizes = '(min-width: 9
   );
 }
 
-export function Ventures() {
+export function Ventures({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   const hotFoot = showHotFoot();
+  const H = headingLevel === 2 ? 'h2' : 'h3';
   return (
-    <div className={`grid ${hotFoot ? 'g4' : 'g3'}`}>
+    <div className="grid g3 ventures">
       <a className="card venture" href={westridgeUrl('', 'ventures')} data-testid="venture-westridge">
-        <p className="meta">Deals & business</p>
-        <h3 className="h3">Westridge Holdings</h3>
+        <p className="meta">Deals & business · Founder & CEO</p>
+        <H className="h3">Westridge Holdings</H>
         <p>The firm I founded. It advises owners, investors and enterprises on acquisitions, dispositions and commercial real estate, and invests in real assets and private businesses.</p>
         <span className="go arrow">Visit Westridge</span>
       </a>
       <Link className="card venture v-ink" href="/coaching">
-        <p className="meta">High performance</p>
-        <h3 className="h3">Alpha Training</h3>
+        <p className="meta">High performance · Founder and coach</p>
+        <H className="h3">Alpha Training</H>
         <p>My passion. Soccer performance coaching since 2020: physical, technical and mental performance trained as one system. Grown entirely by referral.</p>
         <span className="go arrow">Coaching enquiries</span>
       </Link>
-      <Link className="card venture" href="/speaking">
-        <p className="meta">Media & speaking</p>
-        <h3 className="h3">Talks, panels, podcasts</h3>
-        <p>Building sales teams from zero, market entry, closing multi-party deals, and the standard behind high performance.</p>
-        <span className="go arrow">Book Avian</span>
-      </Link>
-      {/* Hidden until Avian confirms his role (src/lib/flags.ts, COMPLIANCE P-18). */}
       {hotFoot ? (
-        <a className="card venture" href={HOT_FOOT.url} data-testid="venture-hot-foot">
-          <Image src={HOT_FOOT.photo.src} alt={HOT_FOOT.photo.alt} width={HOT_FOOT.photo.width} height={HOT_FOOT.photo.height} sizes="(min-width: 960px) 22vw, 92vw" quality={74} />
+        <a className="card venture" href={HOT_FOOT.url} rel="noopener" data-testid="venture-hot-foot">
           <p className="meta">Consumer · {HOT_FOOT.role}</p>
-          <h3 className="h3">{HOT_FOOT.name}</h3>
+          <H className="h3">{HOT_FOOT.name}</H>
           <p>{HOT_FOOT.text}</p>
           <span className="go arrow">Visit {HOT_FOOT.name}</span>
         </a>
       ) : null}
+    </div>
+  );
+}
+
+/** Hot Foot Coffee feature: Avian-only booth crop (the co-founder is not pictured) and the facts from the brand's signage. */
+export function HotFootFeature({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
+  if (!showHotFoot()) return null;
+  const H = headingLevel === 2 ? 'h2' : 'h3';
+  return (
+    <div className="split hotfoot" data-testid="hot-foot-feature">
+      <div className="stack">
+        <p className="eyebrow">{HOT_FOOT.role}, {HOT_FOOT.name}</p>
+        <H className={headingLevel === 2 ? 'h2' : 'h3'}>Barista-quality espresso, <em>on the go.</em></H>
+        <p className="muted">I co-founded {HOT_FOOT.name} in Toronto in 2023. The product is a premium handheld espresso machine: Nespresso-pod compatible, pulls a double shot, and travels anywhere a bag does.</p>
+        <ul className="facts">
+          <li>Based in Toronto, est. 2023</li>
+          <li>Nespresso-pod compatible</li>
+          <li>Double-shot espresso</li>
+          <li>Travel friendly</li>
+        </ul>
+        <p>
+          <a href={HOT_FOOT.url} className="link arrow" rel="noopener">hotfootcoffee.com</a>
+        </p>
+      </div>
+      <Photo {...HOT_FOOT.photo} caption="At a Hot Foot Coffee trade-show booth" sizes="(min-width: 1280px) 420px, (min-width: 960px) 34vw, 92vw" className="hotfoot-photo" />
     </div>
   );
 }

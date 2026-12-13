@@ -128,19 +128,40 @@ def main():
     for f in ['monogram-ink.svg', 'monogram-signal.svg']:
         render(logos / f, logos / f.replace('.svg', '-512.png'))
 
-    # LinkedIn banner 1584x396. LinkedIn's profile photo covers the lower-left on desktop and the centre-left on
-    # mobile, so the type sits right of x=560.
-    ww, wh, wb = wordmark(PAPER, 30)
+    # LinkedIn banner 1584x396 (+ @2x 3168x792), v3 "business card" (Avian, 2026-12-12): name, one line, three
+    # numbers, no newsletter. LinkedIn's profile photo covers roughly x 0-430 on desktop (lower left) and the
+    # centre-left on mobile, and mobile crops the top and bottom edges, so every word sits in x 600-1530, y 70-330.
+    # The left field carries only decoration (a hairline grid and a faint brass slash) that may be covered.
+    ww, wh, wb = wordmark(PAPER, 22)
+    grid = ''.join(f'<line x1="{x}" y1="0" x2="{x}" y2="396" stroke="#1A1A18" stroke-width="1"/>' for x in range(48, 560, 48))
+    stats = [('100+', 'BUSINESSES CONSULTED ON'), ('$3B+', 'SALES VOLUME, TEAM BUILT'), ('$1.2B', 'PIPELINE BUILT')]
+    cols = ''
+    for i, (v, l) in enumerate(stats):
+        x = 600 + i * 310
+        cols += f'<text x="{x}" y="282" font-family="{SERIF}" font-weight="600" font-size="44" fill="{SIGNAL}" letter-spacing="-0.8">{v}</text>'
+        cols += f'<text x="{x}" y="316" font-family="Archivo" font-weight="600" font-size="13" fill="{ASH}" letter-spacing="3.2">{l}</text>'
+        if i:
+            cols += f'<rect x="{x - 26}" y="246" width="1" height="76" fill="#2E2C27"/>'
     banner = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1584" height="396" viewBox="0 0 1584 396">
+<defs>
+<radialGradient id="glow" cx="0.18" cy="0.5" r="0.55"><stop offset="0" stop-color="{SIGNAL}" stop-opacity="0.16"/><stop offset="1" stop-color="{SIGNAL}" stop-opacity="0"/></radialGradient>
+<linearGradient id="fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="{NIGHT}" stop-opacity="0"/><stop offset="1" stop-color="{NIGHT}" stop-opacity="1"/></linearGradient>
+</defs>
 <rect width="1584" height="396" fill="{NIGHT}"/>
-<rect x="600" y="70" width="64" height="1.5" fill="{SIGNAL}"/>
-<g transform="translate(600 96)">{wb}</g>
-<text x="600" y="204" font-family="{SERIF}" font-weight="600" font-size="46" fill="{PAPER}" letter-spacing="-0.8">Build the team. Close the deal. <tspan font-style="italic" font-weight="400" fill="{SIGNAL}">Show the work.</tspan></text>
-<text x="600" y="256" font-family="Archivo" font-weight="500" font-size="22" fill="{ASH}">100+ businesses consulted on · Acquisitions &amp; dispositions · Commercial real estate · High performance</text>
-<text x="600" y="330" font-family="Archivo" font-weight="600" font-size="18" fill="{PAPER}" letter-spacing="5">AVIANSINGH.COM  <tspan fill="{SIGNAL}">/</tspan>  THE CLOSE, EVERY OTHER SUNDAY</text>
+<rect width="1584" height="396" fill="url(#glow)"/>
+<g>{grid}</g>
+<rect x="300" y="0" width="260" height="396" fill="url(#fade)"/>
+<path d="M 470 -20 L 250 416" stroke="{SIGNAL}" stroke-opacity="0.55" stroke-width="1.5"/>
+<rect x="560" y="0" width="1" height="396" fill="#2A2824"/>
+<g transform="translate(600 78)">{wb}</g>
+<rect x="{600 + ww + 22}" y="{78 + wh / 2:.1f}" width="56" height="1" fill="{SIGNAL}"/>
+<text x="{600 + ww + 96}" y="{78 + wh:.1f}" font-family="Archivo" font-weight="600" font-size="13" fill="{ASH}" letter-spacing="3.5">TORONTO</text>
+<text x="598" y="190" font-family="{SERIF}" font-weight="600" font-size="56" fill="{PAPER}" letter-spacing="-1.4">Dealmaker. Operator. <tspan font-style="italic" font-weight="400" fill="{SIGNAL}">High performer.</tspan></text>
+{cols}
 </svg>'''
     write(OUT / 'linkedin/linkedin-banner-1584x396.svg', banner)
     render(OUT / 'linkedin/linkedin-banner-1584x396.svg', OUT / 'linkedin/linkedin-banner-1584x396.png')
+    render(OUT / 'linkedin/linkedin-banner-1584x396.svg', OUT / 'linkedin/linkedin-banner-3168x792@2x.png', 3168)
 
     portrait = portrait_uri('hero')
     portrait_bw = portrait_uri('bw')  # studio headshot crop, black and white
@@ -215,8 +236,8 @@ def main():
     pod = f'''<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="3000" viewBox="0 0 3000 3000">
 <rect width="3000" height="3000" fill="{NIGHT}"/>
 <image href="{portrait_bw}" x="1200" y="600" width="1800" height="2400" preserveAspectRatio="xMidYMid slice"/>
-<text font-family="{SERIF}" font-weight="600" font-size="440" fill="{PAPER}" letter-spacing="-8"><tspan x="160" y="700">The</tspan><tspan x="160" y="1100" font-style="italic" font-weight="400" fill="{SIGNAL}">Close</tspan></text>
-<text x="160" y="1350" font-family="Archivo" font-weight="600" font-size="90" fill="{PAPER}" letter-spacing="22">AVIAN SINGH</text>
+<text font-family="{SERIF}" font-weight="600" font-size="440" fill="{PAPER}" letter-spacing="-8"><tspan x="160" y="700">Avian</tspan><tspan x="160" y="1100" font-style="italic" font-weight="400" fill="{SIGNAL}">Singh</tspan></text>
+<text x="160" y="1350" font-family="Archivo" font-weight="600" font-size="90" fill="{PAPER}" letter-spacing="22">ON THE RECORD</text>
 </svg>'''
     write(social / 'podcast-cover-3000x3000.svg', pod)
     for f in ['quote-card-1080x1350', 'carousel-cover-1080x1350', 'carousel-slide-1080x1350', 'youtube-thumbnail-1280x720', 'story-1080x1920']:

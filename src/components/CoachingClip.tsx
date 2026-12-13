@@ -52,15 +52,15 @@ export function CoachingClip({ caption }: { caption: string }) {
           playsInline
           controls
           preload="none"
-          poster="/video/alpha-training-garage-poster.jpg"
+          poster="/video/alpha-training-session-poster.jpg"
           width={848}
           height={480}
-          aria-label="Avian Singh coaching a small group of youth athletes through a floor drill in a home gym"
+          aria-label="Avian Singh coaching a small-group floor drill in a home gym, in a black-and-brass grade; the athletes are pixelated and blurred so none can be identified"
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         >
-          <source src="/video/alpha-training-garage.webm" type="video/webm" />
-          <source src="/video/alpha-training-garage.mp4" type="video/mp4" />
+          <source src="/video/alpha-training-session.webm" type="video/webm" />
+          <source src="/video/alpha-training-session.mp4" type="video/mp4" />
         </video>
         <button type="button" className="clip-toggle" onClick={toggle}>
           {playing ? 'Pause' : 'Play'}

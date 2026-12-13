@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { Portrait, PlaybookCover } from '@/components/blocks';
-import { NewsletterForm } from '@/components/forms/NewsletterForm';
+import { LetterCta } from '@/components/LetterCta';
 import { getEssay, getPlaybook } from '@/lib/content';
 import { pageMeta } from '@/lib/seo';
 
@@ -28,7 +28,7 @@ export default function StartHere() {
               <p>I&apos;m Avian Singh. I build sales teams and close deals, and I&apos;m building Westridge, the firm I founded, in public. I&apos;ve consulted on 100+ businesses on growth and strategy, I advise on acquisitions and dispositions across businesses and commercial real estate, I built the 13-person team behind $3B+ in sales volume, and I&apos;ve coached athletes since 2020. Alpha Training is my passion.</p>
               <p>
                 I write about five things: <Link href="/topics/deals">deals and business</Link>, <Link href="/topics/systems">systems and how-to</Link>, <Link href="/topics/performance">high performance</Link>, <Link href="/topics/media">speaking and media</Link>, and a little{' '}
-                <Link href="/topics/life">life</Link>. Everything is free. The newsletter, <Link href="/newsletter">The Close</Link>, comes every other Sunday.
+                <Link href="/topics/life">life</Link>. Everything is free. For one newsletter, read The Westridge Letter from the firm I founded.
               </p>
               <p>Pick the line below that sounds most like you.</p>
             </div>
@@ -64,15 +64,7 @@ export default function StartHere() {
           </section>
         );
       })}
-      <section className="section night">
-        <div className="wrap split">
-          <div className="stack">
-            <p className="eyebrow">The Close</p>
-            <h2 className="h2">The best way to follow along</h2>
-          </div>
-          <NewsletterForm id="start-close" placement="start-here" dark />
-        </div>
-      </section>
+      <LetterCta placement="start-here" />
     </>
   );
 }

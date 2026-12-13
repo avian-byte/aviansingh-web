@@ -10,10 +10,10 @@ export default function NotFound() {
         </h1>
         <p className="lead">That page does not exist, or it moved. These do:</p>
         <div className="btn-row">
-          <Link href="/start-here" className="btn">Start here</Link>
-          <Link href="/writing" className="btn btn-ghost">Writing</Link>
-          <Link href="/playbooks" className="btn btn-ghost">Free playbooks</Link>
-          <Link href="/work-with-avian" className="btn btn-ghost">Work with Avian</Link>
+          <Link href="/" className="btn">Home</Link>
+          <Link href="/reading" className="btn btn-ghost">Reading list</Link>
+          <Link href="/speaking" className="btn btn-ghost">Speaking</Link>
+          <Link href="/#contact" className="btn btn-ghost">Contact</Link>
         </div>
       </div>
     </section>

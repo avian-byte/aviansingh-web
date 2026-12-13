@@ -77,9 +77,10 @@ off under reduced motion.
 | Office portrait, navy suit, burgundy tie | `public/people/avian-singh-hero.jpg` (4:5 crop), `avian-singh-office.jpg` (full) | Primary hero (Home, Speaking, Start here), OG cards, one-sheet, social templates, JSON-LD |
 | Studio headshot, grey backdrop, open white shirt | `public/people/avian-singh-studio.jpg` (landscape); `avian-singh-colour/bw.jpg` (4:5 crops) | About, press kit downloads, black-and-white editorial |
 | 2026 FIFA World Cup, Houston (two) | `public/photos/world-cup-houston-*.jpg` | Life, About "Outside the work", Home Life band. Cropped to keep tournament marks as context, not branding |
-| Family (top frame only) | `public/photos/family-first.jpg` | **About only**, small, caption "Family first." Never in OG, social or anywhere else (COMPLIANCE P-22) |
-| Coaching clip (garage group session) | `public/video/alpha-training-garage.*` | Coaching page, behind `FLAGS.coachingVideo` (COMPLIANCE P-19) |
-| Hot Foot Coffee booth; field photo with two athletes | `media/pending/` (gitignored, not deployed) | Waiting on confirmations (P-18, P-20) |
+| Family (top frame only) | `public/photos/family-first.jpg` | **Home card only** ("Who I am"), small, caption "Family first." Never in OG, social or anywhere else (COMPLIANCE P-22) |
+| Coaching clip (privacy render) | `public/video/alpha-training-session.*` | Coaching page. Athletes pixelated and blurred in every frame, black-and-brass duotone (`scripts/privacy-video.sh`, COMPLIANCE P-19) |
+| Hot Foot Coffee booth (Avian-only crop) | `public/photos/hot-foot-coffee-booth.jpg` | Ventures feature on Home and About. The co-founder is never shown (P-18) |
+| Field photo with two athletes | none | Removed: no parental consent (P-20). No athlete's face appears anywhere on the site |
 
 Derivation is scripted: `python3 -I scripts/process-photos.py /mnt/user-data/uploads` (originals are never edited).
 next/image serves AVIF/WebP at the rendered size.
@@ -96,9 +97,9 @@ neutral-warm; black and white for editorial. Never: heavy filters, cars, cash or
 | `carousel-cover-1080x1350` / `carousel-slide-1080x1350` | 4:5 | Framework carousels (PDF on LinkedIn, carousel on Instagram) |
 | `story-1080x1920` | 9:16 | Stories and reel covers: new essay, new issue |
 | `youtube-thumbnail-1280x720` | 16:9 | Five words maximum, serif with an italic brass line, face right on black |
-| `podcast-cover-3000x3000` | 1:1 | "The Close with Avian Singh" (only if a show launches) |
+| `podcast-cover-3000x3000` | 1:1 | "Avian Singh: On the Record" placeholder (only if a show launches; The Close is on hold) |
 | `og/og-template-1200x630` | 1.91:1 | The site generates per-page cards in this layout automatically |
-| `linkedin/linkedin-banner-1584x396` | LinkedIn | Text right of x = 560 so the profile photo never covers it |
+| `linkedin/linkedin-banner-1584x396` (+ `-3168x792@2x`) | LinkedIn | v3 card: name, "Dealmaker. Operator. High performer.", three numbers. All text in x 600–1530, y 70–330 (profile photo covers the lower left on desktop and the centre-left on mobile) |
 
 The site also generates a 1080 × 1350 **framework card** for every essay at `/writing/<slug>/framework.png`.
 

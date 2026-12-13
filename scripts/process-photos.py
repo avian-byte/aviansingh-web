@@ -47,9 +47,11 @@ save(wc2, os.path.join(pub, 'photos/world-cup-houston-bowl.jpg'), (960, 1200))
 # 4. Family photo: top frame only, cropped to the three of them. About page only (COMPLIANCE P-22).
 save(load('187347fb-image.jpg').crop((330, 38, 1010, 888)), os.path.join(pub, 'photos/family-first.jpg'), (640, 800), q=84)
 
-# 5. Hot Foot Coffee booth: awaiting confirmation of Avian's role. Not published.
-save(load('23dc4535-image.jpg'), os.path.join(pending, 'hot-foot-coffee-booth.jpg'), (900, 1200), q=84)
+# 5. Hot Foot Coffee booth: Avian is a co-founder (confirmed 2026-12-12). The co-founder has not consented to appear,
+#    so the crop keeps Avian and the brand's banner only; no part of the co-founder is in frame. Only this crop is
+#    committed (the repository is public); the original stays out of git.
+save(load('23dc4535-image.jpg').crop((66, 372, 666, 1172)), os.path.join(pub, 'photos/hot-foot-coffee-booth.jpg'), (600, 800), q=84)
 
-# 7. Field photo with two athletes (minors): awaiting parents' written consent. Not published.
-#    An Avian-only crop was tried (180 x 225 px, athletes' shoulders at both edges); too small and cramped, so none is used.
-save(load('65060ef5-image.jpg'), os.path.join(pending, 'alpha-training-field.jpg'), (900, 1200), q=84)
+# 6. Field photo with two athletes (minors, no parental consent): never processed or published (Avian, 2026-12-12).
+
+# 7. Coaching clip: scripts/privacy-video.sh renders the only published version (athletes obscured in every frame).

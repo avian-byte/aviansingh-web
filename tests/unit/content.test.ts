@@ -4,8 +4,8 @@ import { PILLARS } from '@/lib/pillars';
 import { PROOF, CREDENTIAL_NOTE, CAREER, ADVISORY } from '@/lib/proof';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { EUSEBIO, FLAGS, HOT_FOOT, FIELD_PHOTO, showEusebio, showHotFoot } from '@/lib/flags';
-import { READING } from '@/lib/life';
+import { EUSEBIO, FLAGS, HOT_FOOT, showEusebio, showHotFoot } from '@/lib/flags';
+import { READING, SHELF_CATEGORIES } from '@/lib/life';
 import { SITE } from '@/lib/site';
 import { TOPICS } from '@/lib/bios';
 import { BIOS } from '@/lib/bios';
@@ -74,7 +74,7 @@ describe('guardrails (brief, 2026-12-12)', () => {
     for (const b of [BIOS.medium, ...BIOS.long]) for (const m of b.matchAll(/[^.]*Schindler[^.]*/g)) expect(m[0]).toMatch(/Manager, National & Key Accounts/);
   });
   it('never names former employers, clients, projects or counterparties (Avian, 2026-12-12)', () => {
-    const everything = text + JSON.stringify([TOPICS, SITE.description, ADVISORY]);
+    const everything = text + JSON.stringify([TOPICS, SITE.description, ADVISORY, READING]);
     expect(everything).not.toMatch(/HUCON|Billion|Tricity|Plaza REIT|Crosslinx|Eglinton|Ashbridges|\bGraham\b|CBRE|Brookfield/);
   });
   it('the CA$40M acquisition always carries its capacity note and is never a Westridge credential', () => {
@@ -95,16 +95,31 @@ describe('guardrails (brief, 2026-12-12)', () => {
   it('publication flags: on only with what they need; pending files never in public/', () => {
     const pub = (src: string) => existsSync(path.join(process.cwd(), 'public', src));
     expect(showHotFoot()).toBe(FLAGS.ventureHotFoot && HOT_FOOT.role.length > 0);
+    // The Avian-only crop may sit in public/ while hidden (the repository is private since 2026-12-12).
     if (FLAGS.ventureHotFoot) expect(pub(HOT_FOOT.photo.src)).toBe(true);
-    else expect(pub(HOT_FOOT.photo.src)).toBe(false);
-    if (FLAGS.coachingFieldPhoto) expect(pub(FIELD_PHOTO.src)).toBe(true);
-    else expect(pub(FIELD_PHOTO.src)).toBe(false);
+    // The field photo with two athletes (minors, no consent) is never published.
+    expect(pub('photos/alpha-training-field.jpg')).toBe(false);
     if (FLAGS.pressEusebio) expect(showEusebio()).toBe(true);
     expect(EUSEBIO.title).toBe('Pictured with Eusébio in Toronto, 2010 (Yahoo Sports)');
-    if (FLAGS.coachingVideo) for (const f of ['alpha-training-garage.mp4', 'alpha-training-garage-poster.jpg']) expect(pub(`video/${f}`)).toBe(true);
+    if (FLAGS.coachingVideo) for (const f of ['alpha-training-session.mp4', 'alpha-training-session-poster.jpg']) expect(pub(`video/${f}`)).toBe(true);
   });
-  it('the reading list holds only titles Avian supplied (empty until then)', () => {
-    for (const b of READING) expect(b.why.length).toBeGreaterThan(0);
+  it('the shelf: 25-35 books, the two musts first, every category filled, takeaways not anecdotes', () => {
+    expect(READING.length).toBeGreaterThanOrEqual(25);
+    expect(READING.length).toBeLessThanOrEqual(35);
+    expect(READING[0]).toMatchObject({ title: 'The Art of War', author: 'Sun Tzu', must: true });
+    expect(READING.find((b) => b.title === 'The Bible')?.must).toBe(true);
+    for (const c of SHELF_CATEGORIES) expect(READING.some((b) => b.category === c)).toBe(true);
+    expect(new Set(READING.map((b) => b.title)).size).toBe(READING.length);
+    for (const b of READING) {
+      expect(b.why.length).toBeGreaterThan(30);
+      expect(b.why.length).toBeLessThan(160);
+      // A takeaway of the book's idea, never an invented personal story.
+      expect(b.why).not.toMatch(/\b(I|me|my|changed my life|when I)\b/);
+    }
+  });
+  it('The Close is on hold: no copy promises it', () => {
+    expect(FLAGS.theClose).toBe(false);
+    for (const b of [BIOS.oneLine, BIOS.short, BIOS.medium, ...BIOS.long]) expect(b).not.toMatch(/The Close|every other Sunday/);
   });
   it('uses the verified role titles', () => {
     expect(text).toContain('Founder & CEO');

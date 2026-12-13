@@ -7,6 +7,7 @@ export const metadata = pageMeta({
   title: 'The Close: Avian Singh’s newsletter',
   description: 'The Close: one lesson from the work every other Sunday. Deals, building teams, building a firm in public, and high performance. Free, double opt-in, one-click unsubscribe.',
   path: '/newsletter',
+  noindex: true,
 });
 
 export default function Newsletter() {

@@ -43,7 +43,7 @@ export const PILLARS = [
     short: 'Life',
     promise: 'The person behind the work.',
     intro: 'Values, the game, style and the things I like. Light, human, and family kept private on purpose.',
-    fulfilment: { label: 'Get The Close every other Sunday.', href: '/newsletter' },
+    fulfilment: { label: 'The rest of the picture: training, reading and the game.', href: '/life' },
   },
 ] as const;
 

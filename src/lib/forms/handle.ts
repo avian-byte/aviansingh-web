@@ -1,4 +1,5 @@
 import 'server-only';
+import { FLAGS } from '@/lib/flags';
 import { crmAdapter, leadSchema, type CrmAdapter, type Lead, type LeadKind } from '@/lib/adapters/crm';
 import { emailAdapter, type EmailAdapter } from '@/lib/adapters/email';
 import { CONSENT_GENERAL, CONSENT_MARKETING, CONSENT_PLAYBOOK } from '@/lib/consent';
@@ -47,7 +48,8 @@ export async function handleForm(kind: FormKind, fd: FormData, deps: FormDeps = 
   for (const [k, v] of fd.entries()) if (!CORE.has(k) && typeof v === 'string' && v.trim()) details[k] = v.trim().slice(0, 500);
   if (kind === 'playbook' && !getPlaybook(details.playbook ?? '')) return { ok: false, status: 400, error: 'Unknown playbook.' };
   if (NEEDS_MESSAGE.includes(kind) && !str('message')) return { ok: false, status: 400, error: 'Please add a short message so I can reply properly.' };
-  const marketing = str('marketing') === 'yes';
+  // The Close is on hold (FLAGS.theClose): no marketing consent is taken while it is off.
+  const marketing = FLAGS.theClose && str('marketing') === 'yes';
   const at = new Date();
   const base = kind === 'playbook' ? CONSENT_PLAYBOOK : CONSENT_GENERAL;
   const candidate = {

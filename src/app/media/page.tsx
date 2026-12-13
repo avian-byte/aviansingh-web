@@ -4,8 +4,9 @@ import { fmtDate, SectionHead } from '@/components/blocks';
 import { getMedia, getProof, type MediaItem } from '@/lib/content';
 import { EUSEBIO, showEusebio } from '@/lib/flags';
 import { pageMeta } from '@/lib/seo';
+import { FLAGS } from '@/lib/flags';
 
-export const metadata = pageMeta({ title: 'Media: video, podcast, shorts and interviews', description: 'Video, podcasts, short clips, interviews and press featuring Avian Singh, as they are published. Plus the media kit.', path: '/media' });
+export const metadata = pageMeta({ title: 'Media: video, podcast, shorts and interviews', description: 'Video, podcasts, short clips, interviews and press featuring Avian Singh, as they are published. Plus the media kit.', path: '/media', noindex: !FLAGS.mediaHub });
 
 const SECTIONS: { kind: MediaItem['kind'][]; title: string; empty: string }[] = [
   { kind: ['video'], title: 'Video', empty: 'Long-form video will be published here. None is published yet.' },

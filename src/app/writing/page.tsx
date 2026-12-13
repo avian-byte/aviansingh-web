@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { EssayList, SectionHead } from '@/components/blocks';
-import { NewsletterForm } from '@/components/forms/NewsletterForm';
+import { LetterCta } from '@/components/LetterCta';
 import { getEssays, getTagHubs, tagLabel } from '@/lib/content';
 import { PILLARS } from '@/lib/pillars';
 import { pageMeta } from '@/lib/seo';
@@ -50,15 +50,7 @@ export default function Writing() {
           </div>
         </div>
       </section>
-      <section className="section night">
-        <div className="wrap split">
-          <div className="stack">
-            <p className="eyebrow">The Close</p>
-            <h2 className="h2">Get the next essay in your inbox.</h2>
-          </div>
-          <NewsletterForm id="writing-close" placement="writing-index" dark />
-        </div>
-      </section>
+      <LetterCta placement="writing-index" />
     </>
   );
 }

@@ -2,7 +2,7 @@
 import { chromium } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 const base = process.env.BASE_URL ?? 'http://localhost:3300';
-const pages = (process.env.PAGES ?? '/,/about,/writing,/writing/pipeline-is-not-revenue,/playbooks/building-a-sales-team-from-zero,/speaking,/coaching,/work-with-avian,/newsletter,/media,/start-here,/track-record').split(',');
+const pages = (process.env.PAGES ?? '/,/about,/writing,/writing/pipeline-is-not-revenue,/playbooks/building-a-sales-team-from-zero,/speaking,/coaching,/work-with-avian,/life,/reading,/start-here,/track-record').split(',');
 await mkdir('docs/screenshots', { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome' });
 for (const [w, h, tag] of [[1440, 900, 'desktop'], [390, 844, 'mobile']]) {

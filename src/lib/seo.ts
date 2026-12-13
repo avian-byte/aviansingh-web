@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CANONICAL_URL, PORTRAIT, ROLES, SITE, WESTRIDGE } from './site';
+import { isIndexed } from './flags';
 
 export const absolute = (path = '/') => `${SITE.url}${path.startsWith('/') ? path : `/${path}`}`;
 
@@ -11,7 +12,8 @@ export function pageMeta(o: { title: string; description: string; path: string; 
     alternates: { canonical: o.path },
     openGraph: { title: o.title, description: o.description, url: o.path, type: o.type ?? 'website', siteName: SITE.name, locale: 'en_CA', ...(o.publishedTime ? { publishedTime: o.publishedTime } : {}) },
     twitter: { card: 'summary_large_image', title: o.title, description: o.description },
-    ...(o.noindex ? { robots: { index: false, follow: true } } : {}),
+    // While the site is the one-page card (FLAGS.fullSite off), every page outside INDEXED_WHEN_CARD is noindex.
+    ...(o.noindex || !isIndexed(o.path) ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -87,3 +89,27 @@ export function profilePageJsonLd() {
 }
 
 export const ROLE_LINES = ROLES;
+
+/** The reading shelf as an ItemList of Book items (author omitted for the Bible, which has no single author). */
+export function shelfJsonLd(books: { title: string; author: string; category: string; why: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${absolute('/reading')}#shelf`,
+    name: 'Avian’s shelf: books Avian Singh recommends',
+    url: absolute('/reading'),
+    numberOfItems: books.length,
+    author: { '@id': PERSON_ID },
+    itemListElement: books.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Book',
+        name: b.title,
+        ...(b.author === 'Scripture' ? {} : { author: b.author.split(/,\s*| and | with /).map((name) => ({ '@type': 'Person', name: name.trim() })) }),
+        genre: b.category,
+        description: b.why,
+      },
+    })),
+  };
+}

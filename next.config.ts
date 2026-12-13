@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 
+const westridge = (process.env.NEXT_PUBLIC_WESTRIDGE_URL || 'https://westridge-web.vercel.app').replace(/\/$/, '');
 const isDev = process.env.NODE_ENV !== 'production';
 /**
  * Content Security Policy. Next.js inlines its bootstrap scripts, so script-src keeps 'unsafe-inline' (a nonce would
@@ -49,7 +50,10 @@ const config: NextConfig = {
     return [
       { source: '/work', destination: '/track-record', permanent: true },
       { source: '/blog', destination: '/writing', permanent: true },
-      { source: '/newsletter/subscribe', destination: '/newsletter', permanent: true },
+      // The Close is on hold (src/lib/flags.ts FLAGS.theClose, Avian 2026-12-12): the Westridge Letter is the single
+      // newsletter. Remove these two lines when The Close returns.
+      { source: '/newsletter', destination: `${westridge}/insights?utm_source=aviansingh.com&utm_medium=referral&utm_campaign=letter-newsletter-redirect#letter-title`, permanent: false },
+      { source: '/newsletter/subscribe', destination: '/newsletter', permanent: false },
       { source: '/book', destination: '/speaking#request', permanent: false },
     ];
   },

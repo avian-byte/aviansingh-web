@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { CONSENT_GENERAL, CONSENT_MARKETING, CONSENT_PLAYBOOK } from '@/lib/consent';
 import { currentPath, trackEvent } from '@/lib/analytics';
+import { FLAGS } from '@/lib/flags';
 
 export interface Field {
   name: string;
@@ -19,7 +20,7 @@ export interface Field {
  * email, organisation, phone and message are stored as details on the CRM note. The optional The Close box starts its
  * own double opt-in.
  */
-export function LeadForm({ kind, fields, submitLabel, hidden = {}, id = kind, closeBox = true, dark = false }: { kind: string; fields: Field[]; submitLabel: string; hidden?: Record<string, string>; id?: string; closeBox?: boolean; dark?: boolean }) {
+export function LeadForm({ kind, fields, submitLabel, hidden = {}, id = kind, closeBox = FLAGS.theClose, dark = false }: { kind: string; fields: Field[]; submitLabel: string; hidden?: Record<string, string>; id?: string; closeBox?: boolean; dark?: boolean }) {
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
   const [msg, setMsg] = useState('');
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {

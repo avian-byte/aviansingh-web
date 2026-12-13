@@ -3,6 +3,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { LeadForm } from '@/components/forms/LeadForm';
 import { TrackedLink } from '@/components/TrackedLink';
 import { pageMeta } from '@/lib/seo';
+import { SectionHead, Ventures } from '@/components/blocks';
 import { WESTRIDGE, westridgeUrl } from '@/lib/site';
 
 export const metadata = pageMeta({
@@ -57,6 +58,12 @@ export default function WorkWith() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+      <section className="section-tight" aria-labelledby="ventures-title">
+        <div className="wrap">
+          <SectionHead eyebrow="The ventures" title={<span id="ventures-title">Where the work happens</span>} intro="Deals run through Westridge. Coaching runs through Alpha Training. Hot Foot Coffee is the consumer brand I co-founded." />
+          <Ventures />
         </div>
       </section>
       <section className="section chalk" id="consulting">

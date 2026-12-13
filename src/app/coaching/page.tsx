@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { Photo, SectionHead } from '@/components/blocks';
+import { SectionHead } from '@/components/blocks';
 import { CoachingClip } from '@/components/CoachingClip';
-import { FIELD_PHOTO, FLAGS } from '@/lib/flags';
+import { FLAGS } from '@/lib/flags';
 import { LeadForm } from '@/components/forms/LeadForm';
 import { ALPHA } from '@/lib/proof';
 import { pageMeta } from '@/lib/seo';
@@ -49,16 +49,9 @@ export default function Coaching() {
               <p className="eyebrow">Inside a session</p>
               <h2 id="session-title" className="h2">Small group. Full attention.</h2>
               <p className="muted">A group floor drill: every athlete coached in real time, the exercise adjusted as I watch.</p>
+              <p className="small muted">The athletes I coach are young, so they are never identifiable on this site: their faces and names are obscured in every frame.</p>
             </div>
             <CoachingClip caption="An Alpha Training small-group session." />
-          </div>
-        </section>
-      ) : null}
-      {/* Field photo with two athletes: hidden until parents' written consent is recorded (COMPLIANCE P-20). */}
-      {FLAGS.coachingFieldPhoto ? (
-        <section className="section-tight chalk">
-          <div className="wrap">
-            <Photo {...FIELD_PHOTO} className="family" sizes="(min-width: 960px) 30vw, 92vw" />
           </div>
         </section>
       ) : null}

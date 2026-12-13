@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { Photo, Portrait, SectionHead } from '@/components/blocks';
+import { HotFootFeature, Photo, Portrait, SectionHead, Ventures } from '@/components/blocks';
 import { JsonLd } from '@/components/JsonLd';
 import { BIOS } from '@/lib/bios';
 import { ADVISORY, CAREER, CREDENTIAL_NOTE } from '@/lib/proof';
@@ -82,6 +82,13 @@ export default function About() {
           </p>
         </div>
       </section>
+      <section className="section chalk" aria-labelledby="ventures-title">
+        <div className="wrap">
+          <SectionHead eyebrow="Ventures" title={<span id="ventures-title">What I have built, founded and co-founded</span>} />
+          <Ventures />
+          <HotFootFeature />
+        </div>
+      </section>
       <section className="section night" aria-labelledby="life-title">
         <div className="wrap split">
           <div className="stack-lg">
@@ -91,7 +98,9 @@ export default function About() {
               <p>I train, I watch and coach the game I have played for years, and I pay more attention than is reasonable to well-made clothes and good design.</p>
               <p>Alpha Training is my passion. The standard I hold athletes to is the one I hold myself to.</p>
               <p>
-                <Link href="/life" style={{ color: 'var(--signal)' }}>Inside the life: training, reading, principles</Link>
+                <Link href="/life" style={{ color: 'var(--signal)' }}>Inside the life: training, principles, the game</Link>
+                {' · '}
+                <Link href="/reading" style={{ color: 'var(--signal)' }}>The books I recommend</Link>
               </p>
             </div>
           </div>
@@ -99,17 +108,6 @@ export default function About() {
             <Photo {...PHOTOS.worldCupStands} sizes="(min-width: 960px) 26vw, 46vw" />
             <Photo {...PHOTOS.worldCupBowl} caption={undefined} sizes="(min-width: 960px) 26vw, 46vw" />
           </div>
-        </div>
-      </section>
-      <section className="section-tight" aria-labelledby="family-title">
-        <div className="wrap split">
-          <div className="stack">
-            <p className="eyebrow">Life</p>
-            <h2 id="family-title" className="h2">Family and values</h2>
-            <p className="muted">The values above start at home.</p>
-          </div>
-          {/* Used once, here, at Avian's direction (docs/COMPLIANCE.md P-22). Never in OG images or social templates. */}
-          <Photo {...PHOTOS.family} className="family" sizes="260px" />
         </div>
       </section>
       <section className="section-tight">

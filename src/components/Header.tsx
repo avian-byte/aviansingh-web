@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { nav } from '@/lib/site';
+import { FLAGS } from '@/lib/flags';
+import { LETTER, cardNav, fullNav } from '@/lib/site';
 import { NavLinks } from './NavLinks';
 
 export function Wordmark() {
@@ -14,14 +15,21 @@ export function Wordmark() {
 }
 
 export function Header() {
+  const nav = FLAGS.fullSite ? fullNav : cardNav;
   return (
     <header className="header">
       <div className="wrap header-inner">
         <Wordmark />
         <NavLinks items={nav} />
         <div className="header-cta">
-          <Link href="/newsletter" className="btn btn-ghost">The Close</Link>
-          <Link href="/work-with-avian" className="btn">Work with Avian</Link>
+          {FLAGS.fullSite ? (
+            <>
+              <a href={LETTER.url('header')} className="btn btn-ghost" rel="noopener">The Letter</a>
+              <Link href="/work-with-avian" className="btn">Work with Avian</Link>
+            </>
+          ) : (
+            <Link href="/#contact" className="btn">Contact</Link>
+          )}
         </div>
         <details className="menu">
           <summary aria-label="Open the menu">Menu</summary>
@@ -30,9 +38,15 @@ export function Header() {
               {nav.map((n) => (
                 <Link key={n.href} href={n.href}>{n.label}</Link>
               ))}
-              <Link href="/newsletter">The Close (newsletter)</Link>
-              <Link href="/start-here">Start here</Link>
-              <Link href="/work-with-avian" className="btn">Work with Avian</Link>
+              {FLAGS.fullSite ? (
+                <>
+                  <Link href="/reading">Reading</Link>
+                  <Link href="/start-here">Start here</Link>
+                  <Link href="/work-with-avian" className="btn">Work with Avian</Link>
+                </>
+              ) : (
+                <Link href="/#contact" className="btn">Contact</Link>
+              )}
             </nav>
           </div>
         </details>

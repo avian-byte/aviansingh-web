@@ -3,7 +3,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { pageMeta } from '@/lib/seo';
 import { westridgeUrl } from '@/lib/site';
 
-export const metadata = pageMeta({ title: 'Now: what Avian Singh is focused on', description: 'What Avian Singh is working on now: building Westridge, The Close, the playbooks, and coaching with Alpha Training.', path: '/now' });
+export const metadata = pageMeta({ title: 'Now: what Avian Singh is focused on', description: 'What Avian Singh is working on now: building Westridge, Hot Foot Coffee, coaching with Alpha Training, and the reading shelf.', path: '/now' });
 
 /** A /now page (nownownow.com convention). Update monthly, with the date in the eyebrow. */
 export default function Now() {
@@ -21,7 +21,11 @@ export default function Now() {
           </p>
           <h2>Launching this platform</h2>
           <p>
-            This site, <Link href="/newsletter">The Close</Link> and four free <Link href="/playbooks">playbooks</Link> went live this month. Next: one new essay a week.
+            This site went live this month as my business card: who I am, the record, and how to work with me, updated monthly. Four free <Link href="/playbooks">playbooks</Link> and the <Link href="/reading">reading shelf</Link> are on it.
+          </p>
+          <h2>Hot Foot Coffee</h2>
+          <p>
+            Building <a href="https://www.hotfootcoffee.com" rel="noopener">Hot Foot Coffee</a>, the Toronto handheld-espresso brand I co-founded in 2023.
           </p>
           <h2>Day job</h2>
           <p>Manager, National &amp; Key Accounts at Schindler.</p>

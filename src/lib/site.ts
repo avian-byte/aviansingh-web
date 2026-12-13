@@ -11,8 +11,8 @@ export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || CANONICAL_URL).replace(/\/$/, ''),
   promise: 'Build the team. Close the deal. Show the work.',
   description:
-    'Avian Singh is a Toronto dealmaker and operator, Founder & CEO of Westridge Holdings, who has consulted on 100+ businesses on growth and strategy. Free essays and playbooks on closing deals, building sales teams and high performance, and The Close, his newsletter.',
-  /** CASL sender: the individual who sends The Close. */
+    'Avian Singh is a Toronto dealmaker and operator, Founder & CEO of Westridge Holdings, who has consulted on 100+ businesses on growth and strategy. Deals, speaking, Alpha Training coaching, Hot Foot Coffee, and free essays and playbooks.',
+  /** CASL sender: the individual who would send The Close (on hold; FLAGS.theClose). */
   legalName: 'Avian Singh',
   /**
    * Mailing address for CASL sender identification (the same business address as Westridge, as briefed). Flagged in
@@ -52,6 +52,14 @@ export const WESTRIDGE = {
   checklistPath: '/resources/exit-readiness-checklist',
 } as const;
 
+/** The single newsletter: the Westridge Letter, signed up for on the Westridge Insights page. */
+export const LETTER = {
+  name: 'The Westridge Letter',
+  /** The sign-up section's heading anchor on westridge /insights. */
+  path: '/insights#letter-title',
+  url: (placement: string) => westridgeUrl('/insights#letter-title', `letter-${placement}`),
+} as const;
+
 /** A link to Westridge tagged as a referral from this site (a #fragment, if any, goes after the query string). */
 export const westridgeUrl = (path = '', campaign = 'site') => {
   const [p, hash] = path.split('#');
@@ -69,14 +77,23 @@ export function addressLines(a: AddressFields = SITE): string[] {
 
 export const postalAddress = (a: AddressFields = SITE) => addressLines(a).join(', ');
 
-/** Main navigation. "Work with Avian" is the header's call to action, The Close its second. */
-export const nav = [
+/** Main navigation. "Work with Avian" is the header's call to action, the Westridge Letter its second. */
+export const fullNav = [
   { href: '/writing', label: 'Writing' },
   { href: '/playbooks', label: 'Playbooks' },
   { href: '/speaking', label: 'Speaking' },
   { href: '/coaching', label: 'Coaching' },
   { href: '/life', label: 'Life' },
   { href: '/about', label: 'About' },
+] as const;
+
+/** One-page card navigation (FLAGS.fullSite off): anchors on Home, plus the shelf and the speaker kit. */
+export const cardNav = [
+  { href: '/#numbers', label: 'Numbers' },
+  { href: '/#giving-back', label: 'Giving back' },
+  { href: '/#who', label: 'Who I am' },
+  { href: '/reading', label: 'Reading' },
+  { href: '/speaking', label: 'Speaking' },
 ] as const;
 
 /**

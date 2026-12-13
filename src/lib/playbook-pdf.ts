@@ -42,7 +42,7 @@ export async function buildPlaybookPdf(pb: Playbook): Promise<Uint8Array> {
   }
   fl.gap(10);
   fl.heading('Keep going', 14);
-  fl.para(`Every other Sunday, The Close sends one lesson from the work and one framework you can use. Subscribe at ${host}/newsletter. More playbooks at ${host}/playbooks.`);
+  fl.para(`More playbooks at ${host}/playbooks. For one newsletter, read The Westridge Letter from Westridge Holdings, the firm Avian founded.`);
   fl.para(`Updated ${pb.updated}. © 2026 Avian Singh. You may share this PDF unchanged with credit to ${SITE.url.replace(/^https?:\/\//, '')}.`, P.stone);
   return doc.save();
 }

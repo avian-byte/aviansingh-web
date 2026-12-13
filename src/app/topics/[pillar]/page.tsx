@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { EssayList, PlaybookCover, SectionHead, WestridgeHandoff } from '@/components/blocks';
-import { NewsletterForm } from '@/components/forms/NewsletterForm';
+import { LetterCta } from '@/components/LetterCta';
 import { essaysByPillar, getMedia, getPlaybooks } from '@/lib/content';
 import { PILLARS, pillar } from '@/lib/pillars';
 import { pageMeta } from '@/lib/seo';
@@ -83,21 +83,13 @@ export default async function PillarHub({ params }: { params: Promise<{ pillar: 
           ) : (
             <div>
               <Link href={p.fulfilment.href} className="btn">
-                {p.slug === 'systems' ? 'Start a consulting enquiry' : p.slug === 'performance' ? 'Coaching with Alpha Training' : p.slug === 'media' ? 'Book Avian' : 'Get The Close'}
+                {p.slug === 'systems' ? 'Start a consulting enquiry' : p.slug === 'performance' ? 'Coaching with Alpha Training' : p.slug === 'media' ? 'Book Avian' : 'Inside the life'}
               </Link>
             </div>
           )}
         </div>
       </section>
-      <section className="section night">
-        <div className="wrap split">
-          <div className="stack">
-            <p className="eyebrow">The Close</p>
-            <h2 className="h2">More {p.short.toLowerCase()}, every other Sunday.</h2>
-          </div>
-          <NewsletterForm id={`pillar-${p.slug}`} placement={`pillar-${p.slug}`} dark />
-        </div>
-      </section>
+      <LetterCta placement={`pillar-${p.slug}`} />
     </>
   );
 }

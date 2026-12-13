@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { EssayList, fmtDate, Framework, WestridgeHandoff } from '@/components/blocks';
-import { NewsletterForm } from '@/components/forms/NewsletterForm';
+import { LetterCta } from '@/components/LetterCta';
 import { plain } from '@/components/Inline';
 import { JsonLd } from '@/components/JsonLd';
 import { Prose } from '@/components/Prose';
@@ -100,15 +100,7 @@ export default async function EssayPage({ params }: { params: Promise<{ slug: st
           </div>
         ) : null}
       </div>
-      <section className="section night" aria-labelledby="close-cta">
-        <div className="wrap split">
-          <div className="stack">
-            <p className="eyebrow">The Close</p>
-            <h2 id="close-cta" className="h2">Liked this? One like it every other Sunday.</h2>
-          </div>
-          <NewsletterForm id="essay-close" placement="essay-end" dark />
-        </div>
-      </section>
+      <LetterCta placement="essay-end" />
       <section className="section" aria-labelledby="related">
         <div className="wrap">
           <h2 id="related" className="h2" style={{ marginBottom: '2rem' }}>Read next</h2>
