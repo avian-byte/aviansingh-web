@@ -62,7 +62,7 @@ export default function WorkWith() {
       </section>
       <section className="section-tight" aria-labelledby="ventures-title">
         <div className="wrap">
-          <SectionHead eyebrow="The ventures" title={<span id="ventures-title">Where the work happens</span>} intro="Deals run through Westridge. Coaching runs through Alpha Training. Hot Foot Coffee is the consumer brand I co-founded." />
+          <SectionHead eyebrow="The ventures" title={<span id="ventures-title">Where the work happens</span>} intro="Deals run through Westridge. Coaching runs through Alpha Training." />
           <Ventures />
         </div>
       </section>

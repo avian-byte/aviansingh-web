@@ -11,7 +11,7 @@ export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || CANONICAL_URL).replace(/\/$/, ''),
   promise: 'Build the team. Close the deal. Show the work.',
   description:
-    'Avian Singh is a Toronto dealmaker and operator, Founder & CEO of Westridge Holdings, who has consulted on 100+ businesses on growth and strategy. Deals, speaking, Alpha Training coaching, Hot Foot Coffee, and free essays and playbooks.',
+    'Avian Singh is a Toronto dealmaker, operator and high performer, Founder & CEO of Westridge Holdings. 100+ businesses consulted on growth and strategy, $3B+ in sales volume from a team he built, and Alpha Training, how he gives back.',
   /** CASL sender: the individual who would send The Close (on hold; FLAGS.theClose). */
   legalName: 'Avian Singh',
   /**

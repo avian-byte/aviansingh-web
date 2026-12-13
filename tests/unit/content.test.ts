@@ -117,6 +117,9 @@ describe('guardrails (brief, 2026-12-12)', () => {
       expect(b.why).not.toMatch(/\b(I|me|my|changed my life|when I)\b/);
     }
   });
+  it('the card names no business but Westridge: Hot Foot Coffee stays out of shared copy while hidden', () => {
+    if (!FLAGS.ventureHotFoot) expect(JSON.stringify([SITE.description, BIOS])).not.toMatch(/Hot Foot/);
+  });
   it('The Close is on hold: no copy promises it', () => {
     expect(FLAGS.theClose).toBe(false);
     for (const b of [BIOS.oneLine, BIOS.short, BIOS.medium, ...BIOS.long]) expect(b).not.toMatch(/The Close|every other Sunday/);
