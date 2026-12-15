@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getEssays, getPlaybooks, getProof, getMedia, getTagHubs, guardPlaceholders, relatedEssays } from '@/lib/content';
 import { PILLARS } from '@/lib/pillars';
-import { PROOF, CREDENTIAL_NOTE, CAREER, ADVISORY } from '@/lib/proof';
+import { PROOF, CAREER, ADVISORY, SCOPE_NOTE, WESTRIDGE_SINCE } from '@/lib/proof';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { EUSEBIO, FLAGS, HOT_FOOT, showEusebio, showHotFoot } from '@/lib/flags';
@@ -73,21 +73,30 @@ describe('guardrails (brief, 2026-12-12)', () => {
     expect(career[0]).toMatchObject({ role: 'Manager, National & Key Accounts', points: [] });
     for (const b of [BIOS.medium, ...BIOS.long]) for (const m of b.matchAll(/[^.]*Schindler[^.]*/g)) expect(m[0]).toMatch(/Manager, National & Key Accounts/);
   });
-  it('never names former employers, clients, projects or counterparties (Avian, 2026-12-12)', () => {
+  it('never names former employers, clients, projects, counterparties or the brokerage (Avian, 2026-12-12 and 2026-12-15)', () => {
     const everything = text + JSON.stringify([TOPICS, SITE.description, ADVISORY, READING]);
     expect(everything).not.toMatch(/HUCON|Billion|Tricity|Plaza REIT|Crosslinx|Eglinton|Ashbridges|(?<!Benjamin )\bGraham\b|CBRE|Brookfield/);
   });
-  it('the CA$40M acquisition always carries its capacity note and is never a Westridge credential', () => {
-    for (const x of [...getEssays(), ...getPlaybooks()]) {
-      const s = JSON.stringify(x);
-      if (/CA\$40/.test(s)) expect(s).toMatch(/strategic advisor/);
-    }
-    expect(BIOS.long.join(' ')).toContain(CREDENTIAL_NOTE);
-    expect(CREDENTIAL_NOTE).toContain('not a Westridge transaction');
-    expect(PROOF.find((p) => p.id === 'acquisition')).toMatchObject({ footnote: CREDENTIAL_NOTE });
+  it('Option A (2026-12-15): no real estate trade is cited and nothing markets real estate trading services', () => {
+    const everything = text + JSON.stringify([TOPICS, SITE.description, ADVISORY]);
+    // The CA$40M acquisition was a trade through his brokerage: citing it would be advertising that must name the brokerage.
+    expect(everything).not.toMatch(/CA\$40|\$40 ?M\b|40 million|retail plaza|public REIT/i);
+    // No invitation to list, buy or sell property through Avian, and no listings.
+    expect(everything).not.toMatch(/list (your|a) property|listing alert|sell your (property|building)|buy (a|your) property|property listings? (with|through) (me|Avian)|REALTOR/i);
+    expect(SCOPE_NOTE).toMatch(/^Avian Singh .*Nothing on this site is an offer/);
+    expect(SCOPE_NOTE).toMatch(/real estate brokerage services/);
   });
-  it('states the new advisory facts exactly and claims no deal count, dollar total or client', () => {
-    expect(ADVISORY.consulting).toBe('Consulted on 100+ businesses across industries on growth and strategy.');
+  it('one story: Westridge since 2020, the engagements were contracts, and no incorporation date is claimed', () => {
+    expect(WESTRIDGE_SINCE).toBe(2020);
+    const w = CAREER.find((c) => c.org.startsWith('Westridge'));
+    expect(w?.when).toBe('2020–present');
+    expect(w?.points.join(' ')).toMatch(/contract/);
+    expect(text).not.toMatch(/Director of Sales/);
+    expect(text).not.toMatch(/incorporated (in|on) 20\d\d/i);
+    for (const b of [BIOS.oneLine, BIOS.short, BIOS.medium, BIOS.long.join(' ')]) expect(b).toMatch(/since 2020/);
+  });
+  it('states the advisory facts exactly and claims no deal count, dollar total or client', () => {
+    expect(ADVISORY.consulting).toBe('Consulted on 100+ businesses across industries on growth, strategy and transactions.');
     expect(ADVISORY.transactions).toMatch(/capital placement \(acquisitions\) and dispositions/);
     for (const b of [BIOS.oneLine, BIOS.short, BIOS.medium, ...BIOS.long]) expect(b).not.toMatch(/\d+\s+(transactions|deals)\b/i);
     for (const b of [BIOS.oneLine, BIOS.short, BIOS.medium, BIOS.long.join(' ')]) expect(b).toMatch(/100\+|more than 100/);

@@ -25,7 +25,7 @@ export default function StartHere() {
             <p className="eyebrow">Start here</p>
             <h1 className="h1">Welcome. Here is the short version.</h1>
             <div className="prose">
-              <p>I&apos;m Avian Singh. I build sales teams and close deals, and I&apos;m building Westridge, the firm I founded, in public. I&apos;ve consulted on 100+ businesses on growth and strategy, I advise on acquisitions and dispositions across businesses and commercial real estate, I built the 13-person team behind $3B+ in sales volume, and I&apos;ve coached athletes since 2020. Alpha Training is my passion.</p>
+              <p>I&apos;m Avian Singh. I build sales teams and close deals, and I&apos;m building Westridge, my advisory practice since 2020, into a holding company, in public. I&apos;ve consulted on 100+ businesses on growth, strategy and transactions, I advise on capital placement and exits across private businesses and commercial real estate, I built the 13-person team behind $3B+ in sales volume, and I&apos;ve coached athletes since 2020. Alpha Training is my passion.</p>
               <p>
                 I write about five things: <Link href="/topics/deals">deals and business</Link>, <Link href="/topics/systems">systems and how-to</Link>, <Link href="/topics/performance">high performance</Link>, <Link href="/topics/media">speaking and media</Link>, and a little{' '}
                 <Link href="/topics/life">life</Link>. Everything is free. For one newsletter, read The Westridge Letter from the firm I founded.

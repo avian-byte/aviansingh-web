@@ -75,7 +75,7 @@ export function Footer() {
               <h2>Elsewhere</h2>
               <ul>
                 <li><a href={SITE.linkedin} rel="me noopener">LinkedIn</a></li>
-                <li><a href={westridgeUrl(WESTRIDGE.contactPath, 'footer')}>Deals and capital: Westridge</a></li>
+                <li><a href={westridgeUrl(WESTRIDGE.contactPath, 'footer')}>Business deals and capital: Westridge</a></li>
               </ul>
             </div>
           </div>
@@ -89,8 +89,8 @@ export function Footer() {
           </p>
         </div>
         <p className="fn">
-          Westridge Holdings Inc. is the firm Avian founded; deal, advisory and investment enquiries are handled by Westridge, not this site. Nothing here is an offer of securities or individual
-          financial, legal, tax or medical advice.
+          Westridge Holdings Inc. is Avian&apos;s advisory practice (since 2020) and holding company; business, advisory and capital enquiries are handled by Westridge, not this site. Nothing
+          here is an offer of securities, an offer of real estate brokerage services, or individual financial, legal, tax or medical advice.
         </p>
       </div>
     </footer>

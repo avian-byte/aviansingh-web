@@ -33,10 +33,10 @@ export function personJsonLd() {
     founder: [{ '@type': 'Organization', name: WESTRIDGE.legalName, url: WESTRIDGE.url }, { '@type': 'Organization', name: 'Alpha Training' }],
     homeLocation: { '@type': 'Place', name: 'Toronto, Ontario, Canada' },
     description: SITE.description,
-    knowsAbout: ['Growth strategy', 'Business consulting', 'Transaction advisory', 'Capital placement', 'Acquisitions', 'Dispositions', 'Commercial real estate', 'Mergers and acquisitions', 'Sales leadership', 'Building sales teams', 'Market entry', 'Key account management', 'High performance coaching', 'Soccer performance training'],
+    knowsAbout: ['Growth strategy', 'Business consulting', 'Transaction advisory', 'Capital placement', 'Acquisitions', 'Exit strategy', 'Real estate capital strategy', 'Mergers and acquisitions', 'Sales leadership', 'Building sales teams', 'Market entry', 'Key account management', 'High performance coaching', 'Soccer performance training'],
     hasOccupation: [
-      { '@type': 'Occupation', name: 'Business consultant', description: 'Consulted on 100+ businesses across industries on growth and strategy.' },
-      { '@type': 'Occupation', name: 'Transaction advisor', description: 'Advises on capital placement (acquisitions) and dispositions, mainly businesses and commercial real estate, often where the two overlap.' },
+      { '@type': 'Occupation', name: 'Business consultant', description: 'Consulted on 100+ businesses across industries on growth, strategy and transactions, through Westridge since 2020.' },
+      { '@type': 'Occupation', name: 'Transaction advisor', description: 'Advises on capital placement (acquisitions) and dispositions across private businesses and commercial real estate, often where the two overlap.' },
     ],
     sameAs: [SITE.linkedin, WESTRIDGE.url],
   };

@@ -8,12 +8,12 @@ import { WESTRIDGE, westridgeUrl } from '@/lib/site';
 
 export const metadata = pageMeta({
   title: 'Work with Avian: deals, consulting, speaking, coaching, partnerships',
-  description: 'One page, five paths. Acquisitions, dispositions and capital placement go to Westridge Holdings; growth and strategy consulting, speaking and media, Alpha Training coaching and brand partnerships come to Avian Singh.',
+  description: 'One page, five paths. Business acquisitions, exits and capital strategy go to Westridge Holdings; growth and strategy consulting, speaking and media, Alpha Training coaching and brand partnerships come to Avian Singh.',
   path: '/work-with-avian',
 });
 
 const PATHS = [
-  { n: '01', id: 'deals', title: 'Buy, sell or value a business or commercial property, or place capital', who: 'Owners, buyers, investors, capital partners', text: 'I advise on capital placement (acquisitions) and dispositions, mainly businesses and commercial real estate, often where the two overlap. Enquiries are handled by Westridge Holdings, the firm I founded, confidentially and under its own engagement terms. Deal details are never collected on this site.' },
+  { n: '01', id: 'deals', title: 'Business deals and capital strategy', who: 'Owners, acquirers, investors, capital partners', text: 'Since 2020 I have advised through Westridge on capital placement (acquisitions) and exits across private businesses and commercial real estate, often where the two overlap. Enquiries are handled by Westridge Holdings, confidentially and under its own engagement terms. Deal details are never collected on this site, and this is not a real estate brokerage service: no property listings.' },
   { n: '02', id: 'consulting', title: 'Growth, strategy and commercial systems', who: 'Founders, CEOs, owners, sales leaders', text: 'I have consulted on 100+ businesses across industries on growth and strategy. Sales-team builds, pipeline and forecasting systems, market entry, commercial operating rhythm. Tell me what you are building.' },
   { n: '03', id: 'speaking', title: 'Speaking, podcasts and media', who: 'Event organisers, hosts, journalists', text: 'Keynotes, panels, workshops, interviews. Topics, formats, one-sheet and bios on the speaking page.' },
   { n: '04', id: 'coaching', title: 'Coaching and performance', who: 'Parents of athletes, adult athletes', text: 'Soccer performance coaching with Alpha Training, my passion: physical, technical and mental performance as one system.' },

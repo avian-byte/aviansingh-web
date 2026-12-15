@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ProofBar, WestridgeHandoff } from '@/components/blocks';
-import { ADVISORY, CAREER, CREDENTIAL_NOTE } from '@/lib/proof';
+import { ADVISORY, CAREER } from '@/lib/proof';
 import { pageMeta } from '@/lib/seo';
 import { Testimonials } from '@/components/Testimonials';
 
 export const metadata = pageMeta({
   title: 'Track record: deals, teams and numbers',
-  description: 'Avian Singh’s track record: 100+ businesses consulted on growth and strategy, buy- and sell-side transaction advice, a 13-person team behind $3B+ in sales volume, a commercial function built from zero to 10+, a $1.2B pipeline and a CA$40M acquisition.',
+  description: 'Avian Singh’s track record: advising through Westridge since 2020, 100+ businesses consulted on growth, strategy and transactions, a 13-person team behind $3B+ in sales volume, a commercial platform built from zero to 10+ and a $1.2B pipeline.',
   path: '/track-record',
 });
 
@@ -19,7 +19,7 @@ export default function TrackRecord() {
           <Breadcrumbs items={[{ name: 'Track record', path: '/track-record' }]} />
           <p className="eyebrow">Track record</p>
           <h1 className="h1">The record. <em>Nothing rounded up.</em></h1>
-          <p className="lead">Every number here is verified, and every credential says in what capacity the work was done. Deals in commercial real estate, businesses and capital, and sometimes the infrastructure underneath them.</p>
+          <p className="lead">Every number here is verified, and every credential says in what capacity the work was done. Advisory work through Westridge since 2020, across businesses, capital and the real estate underneath them.</p>
         </div>
       </section>
       <section className="night section-tight">
@@ -40,7 +40,7 @@ export default function TrackRecord() {
                 <li>{ADVISORY.consulting}</li>
                 <li>{ADVISORY.transactions}</li>
               </ul>
-              <p className="muted" style={{ marginTop: '1rem' }}>Client names and deal terms stay confidential. Deal enquiries are handled by Westridge.</p>
+              <p className="muted" style={{ marginTop: '1rem' }}>Client names and deal terms stay confidential. Business and capital enquiries are handled by Westridge. This is advisory work, not real estate brokerage.</p>
             </div>
           </article>
           {CAREER.map((c) => (
@@ -60,7 +60,6 @@ export default function TrackRecord() {
                 ) : (
                   <p className="muted">Current role.</p>
                 )}
-                {c.org === 'Real estate & investment' ? <p className="fn-light" style={{ marginTop: '1rem' }}>¹ {CREDENTIAL_NOTE}</p> : null}
                 {c.org.startsWith('Westridge') ? (
                   <p style={{ marginTop: '1rem' }}>
                     <Link className="link arrow" href="/writing/why-im-building-westridge-in-public">Why I am building it in public</Link>

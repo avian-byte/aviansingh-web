@@ -25,7 +25,8 @@ if (ph) errors.push(`placeholder text: ${ph[0]}`);
 if (/Managing Partner/i.test(text)) errors.push('title must be "Founder & CEO", never "Managing Partner"');
 if (/F45|Project Studio|elevator|escalator/i.test(text)) errors.push('guardrail: live mandate or employer industry mentioned');
 if (/HUCON|Billion|Tricity|Plaza REIT|Crosslinx|Eglinton|Ashbridges|CBRE|Brookfield/.test(text)) errors.push('names a former employer, client, project or counterparty (describe it generically)');
-if (/CA\$40/.test(text) && !/strategic advisor/.test(text)) errors.push('the CA$40M acquisition must say it was closed as strategic advisor');
+if (/CA\$40|40 million|retail plaza|public REIT/i.test(text)) errors.push('Option A: the CA$40M acquisition (a real estate trade) is never cited on this site');
+if (/list (your|a) property|listing alert|sell your (property|building)|REALTOR/i.test(text)) errors.push('Option A: no promotion of real estate trading on this site');
 if (errors.length) { console.error(`Not added:\n  ${errors.join('\n  ')}`); process.exit(1); }
 all.push({ perspective: true, featured: false, sources: [], published: true, ...essay });
 all.sort((a, b) => b.date.localeCompare(a.date));

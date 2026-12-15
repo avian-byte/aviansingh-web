@@ -3,7 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import type { Essay, Playbook } from '@/lib/content';
 import { pillar } from '@/lib/pillars';
-import { PROOF, CREDENTIAL_NOTE } from '@/lib/proof';
+import { PROOF } from '@/lib/proof';
 import { HOT_FOOT, showHotFoot } from '@/lib/flags';
 import { PORTRAIT, type PortraitKind, WESTRIDGE, westridgeUrl } from '@/lib/site';
 import { TrackedLink } from './TrackedLink';
@@ -23,30 +23,18 @@ export function SectionHead({ eyebrow, title, intro, action }: { eyebrow?: strin
   );
 }
 
-/** The verified numbers. The CA$40M acquisition carries its footnote marker and the footnote prints below. */
-export function ProofBar({ showFootnote = true }: { showFootnote?: boolean }) {
+/** The verified numbers (Option A: no real estate trade is shown as a credential; src/lib/proof.ts). */
+export function ProofBar() {
   return (
     <div>
       <div className="proof">
         {PROOF.map((p) => (
           <div key={p.id}>
-            <span className="num">
-              {p.value}
-              {'footnote' in p ? (
-                <sup className="fnref">
-                  <a href="#fn-acquisition" aria-label="Footnote 1">¹</a>
-                </sup>
-              ) : null}
-            </span>
+            <span className="num">{p.value}</span>
             <p>{p.label}</p>
           </div>
         ))}
       </div>
-      {showFootnote ? (
-        <p className="fn" id="fn-acquisition">
-          ¹ {CREDENTIAL_NOTE}
-        </p>
-      ) : null}
     </div>
   );
 }
@@ -77,9 +65,9 @@ export function Ventures({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   return (
     <div className="grid g3 ventures">
       <a className="card venture" href={westridgeUrl('', 'ventures')} data-testid="venture-westridge">
-        <p className="meta">Deals & business · Founder & CEO</p>
+        <p className="meta">Advisory & investing · Founder & CEO</p>
         <H className="h3">Westridge Holdings</H>
-        <p>The firm I founded. It advises owners, investors and enterprises on acquisitions, dispositions and commercial real estate, and invests in real assets and private businesses.</p>
+        <p>My advisory practice since 2020. It advises owners, investors and enterprises on growth, capital placement, acquisitions and exits, and holds my investments in private businesses and real assets.</p>
         <span className="go arrow">Visit Westridge</span>
       </a>
       <Link className="card venture v-ink" href="/coaching">
@@ -192,13 +180,13 @@ export function Framework({ e }: { e: Pick<Essay, 'framework' | 'slug'> }) {
 }
 
 /** Hand-off to Westridge for anything that is a deal. Tracked as a cta_click so referrals can be counted. */
-export function WestridgeHandoff({ placement, title = 'Selling, buying or valuing a business or property?', path = WESTRIDGE.contactPath }: { placement: string; title?: string; path?: string }) {
+export function WestridgeHandoff({ placement, title = 'Buying, selling or valuing a business, or placing capital?', path = WESTRIDGE.contactPath }: { placement: string; title?: string; path?: string }) {
   return (
     <div className="card" style={{ borderColor: 'var(--ink)', background: 'var(--chalk)' }}>
-      <p className="meta">Deals are handled by Westridge</p>
+      <p className="meta">Business deals are handled by Westridge</p>
       <h3 className="h3">{title}</h3>
       <p>
-        Westridge Holdings is the firm I founded. Deal enquiries go to Westridge, confidentially, so they are handled under its own engagement terms and conflict rules.
+        Westridge Holdings has been my advisory practice since 2020. Business and capital enquiries go to Westridge, confidentially, so they are handled under its own engagement terms and conflict rules.
       </p>
       <TrackedLink href={westridgeUrl(path, placement)} cta={`westridge-${placement}`} placement={placement} className="btn" external>
         Talk to Westridge

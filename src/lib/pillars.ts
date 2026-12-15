@@ -10,7 +10,7 @@ export const PILLARS = [
     promise: 'How deals close and firms get built, from inside the work.',
     intro:
       'Closing multi-party deals, keeping a pipeline honest, entering new markets, and building Westridge, the firm I founded, in public. General information only: deal enquiries go to Westridge.',
-    fulfilment: { label: 'Selling, buying or valuing a business or property? Talk to Westridge.', href: 'westridge' },
+    fulfilment: { label: 'Buying, selling or valuing a business? Talk to Westridge.', href: 'westridge' },
   },
   {
     slug: 'systems',

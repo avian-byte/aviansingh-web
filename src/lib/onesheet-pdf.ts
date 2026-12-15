@@ -1,7 +1,7 @@
 import 'server-only';
 import { BIOS, FORMATS, TOPICS } from './bios';
 import { H, M, newDoc, P, portrait, W, wrap } from './pdf';
-import { CREDENTIAL_NOTE, PROOF } from './proof';
+import { PROOF, SCOPE_NOTE } from './proof';
 import { SITE } from './site';
 
 /**
@@ -56,7 +56,7 @@ export async function buildOneSheet(): Promise<Uint8Array> {
   PROOF.forEach((pr, i) => {
     const x = M + (i % cols) * proofW;
     y = top - Math.floor(i / cols) * rowH;
-    p.drawText(pr.value.replace('→', 'to') + ('footnote' in pr ? '*' : ''), { x, y: y - 14, size: 17, font: f.display, color: P.ink });
+    p.drawText(pr.value.replace('→', 'to'), { x, y: y - 14, size: 17, font: f.display, color: P.ink });
     y -= 26;
     para(pr.label, x, 7, proofW - 12, f.semi, P.stone, 8.6);
   });
@@ -77,7 +77,7 @@ export async function buildOneSheet(): Promise<Uint8Array> {
   para(FORMATS.filter((x) => x !== 'Other').join(' · '), M, 8.5, W - 2 * M, f.semi);
 
   const footerTop = 70;
-  const fnLines = wrap(`* ${CREDENTIAL_NOTE}`, f.semi, 6.5, W - 2 * M);
+  const fnLines = wrap(SCOPE_NOTE, f.semi, 6.5, W - 2 * M);
   const fnTop = footerTop + 10 + fnLines.length * 8.5;
   if (y < fnTop + 4) throw new Error(`one-sheet overflows: content ends at ${y.toFixed(0)}, footer starts at ${fnTop.toFixed(0)}`);
   let fy = fnTop - 6;
